@@ -32,19 +32,26 @@ function SelectorIdioma({ className = "" }: { className?: string }) {
   const idioma = useIdioma();
   const ruta = usePathname();
   const t = useT();
+  const lista = ["es", "en"] as Idioma[];
   return (
-    <div role="group" aria-label={t("Idioma")} className={`flex items-center gap-0.5 rounded-full border border-[var(--jm-borde)] p-0.5 text-[11px] font-semibold tracking-[0.08em] ${className}`}>
-      {(["es", "en"] as Idioma[]).map((i) => (
-        <Link
-          key={i}
-          href={rutaEnIdioma(ruta, i)}
-          hrefLang={i}
-          lang={i}
-          aria-current={i === idioma ? "true" : undefined}
-          className={`rounded-full px-2.5 py-1.5 transition-colors ${i === idioma ? "bg-[var(--jm-texto)] text-black" : "text-[var(--jm-suave)] hover:text-[var(--jm-texto)]"}`}
-        >
-          {i.toUpperCase()}
-        </Link>
+    <div role="group" aria-label={t("Idioma")} className={`items-center gap-2.5 text-[13px] font-medium tracking-[0.06em] ${className}`}>
+      {lista.map((i, n) => (
+        <span key={i} className="flex items-center gap-2.5">
+          {n > 0 && (
+            <span aria-hidden className="h-3 w-px bg-[var(--jm-texto)]/25" />
+          )}
+          <Link
+            href={rutaEnIdioma(ruta, i)}
+            hrefLang={i}
+            lang={i}
+            aria-current={i === idioma ? "true" : undefined}
+            className={`relative py-1.5 transition-colors ${i === idioma ? "text-[var(--jm-texto)]" : "text-[var(--jm-suave)] hover:text-[var(--jm-texto)]"}`}
+          >
+            {i.toUpperCase()}
+            {/* Raya roja bajo el idioma activo: el mismo rojo de la marca */}
+            {i === idioma && <span aria-hidden className="absolute inset-x-0 -bottom-px h-[2px] rounded-full bg-[#e50914] shadow-[0_0_8px_rgba(229,9,20,0.6)]" />}
+          </Link>
+        </span>
       ))}
     </div>
   );
@@ -208,9 +215,12 @@ function Menu({ nombre }: { nombre: string }) {
                 {e.nombre}
               </Link>
             ))}
+            {/* En ordenador el idioma forma parte del menú, separado por una línea fina */}
+            <span aria-hidden className="mx-3 h-4 w-px bg-[var(--jm-texto)]/20" />
+            <SelectorIdioma className="flex pr-2" />
           </div>
           <div className="flex items-center gap-1.5">
-            <SelectorIdioma className="hidden sm:flex" />
+            <SelectorIdioma className="mr-3 hidden sm:flex md:hidden" />
             <Link href={HABLEMOS} className="boton boton-acento hidden px-5 py-2 text-[13px] sm:inline-flex">
               {t("Hablemos")}
             </Link>
