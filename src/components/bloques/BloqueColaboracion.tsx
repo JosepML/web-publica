@@ -3,7 +3,7 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import { useMemo, useRef } from "react";
 import type { Bloque, Cliente } from "@/lib/datos/tipos";
-import { RUTAS } from "@/lib/rutas";
+import { useRutas, useT } from "../idioma/ProveedorIdioma";
 import { lista, objeto, texto } from "@/lib/datos/util";
 import { useReducir } from "../comun/hooks";
 import { Enlace } from "../comun/Enlace";
@@ -40,6 +40,7 @@ type Foto = { url: string; alt: string; pie?: string; href?: string; foco?: { x:
 
 /** Fotos de reserva: la portada de cada proyecto hecho con JUNO Media, en el orden de los trabajos */
 function useFotosJuno(): Foto[] {
+  const RUTAS = useRutas();
   const { proyectos } = useDatos();
   return useMemo(
     () =>
@@ -74,6 +75,7 @@ function MarcaJuno({ className = "" }: { className?: string }) {
  * funden despacio en el centro.
  */
 function Apertura({ bloque }: { bloque: Bloque }) {
+  const RUTAS = useRutas();
   const { antetitulo, titulo = "", texto: entrada } = bloque.datos;
   const editando = useEditando();
   const reducir = useReducir();
@@ -339,6 +341,7 @@ function unicos(clientes: Cliente[]) {
  * «con JUNO Media» en el panel).
  */
 function Productora({ bloque }: { bloque: Bloque }) {
+  const t = useT();
   const { clientes } = useDatos();
   const editando = useEditando();
   const { antetitulo, texto: cuerpo } = bloque.datos;
@@ -391,7 +394,7 @@ function Productora({ bloque }: { bloque: Bloque }) {
                 )}
                 {href && (
                   <a href={href} target="_blank" rel="noopener" className="boton boton-acento mt-8 px-7 py-3.5 text-sm">
-                    {texto(enlace.texto) || "Visitar su web"}
+                    {texto(enlace.texto) || t("Visitar su web")}
                     <Icono nombre="flecha" className="h-4 w-4 -rotate-45" />
                   </a>
                 )}

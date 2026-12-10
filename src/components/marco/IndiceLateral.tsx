@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useReducir } from "../comun/hooks";
+import { useT } from "../idioma/ProveedorIdioma";
 import type { Bloque, TipoBloque } from "@/lib/datos/tipos";
 import { deslizarA, encuadre } from "./scrollMagico";
 
@@ -33,6 +34,7 @@ const NOMBRES: Record<TipoBloque, string> = {
  */
 export function IndiceLateral({ bloques }: { bloques: Bloque[] }) {
   const reducir = useReducir();
+  const t = useT();
   const [actual, setActual] = useState(bloques[0]?.id);
 
   useEffect(() => {
@@ -66,7 +68,7 @@ export function IndiceLateral({ bloques }: { bloques: Bloque[] }) {
 
   return (
     <nav
-      aria-label="Secciones"
+      aria-label={t("Secciones")}
       aria-hidden={enPortada}
       onPointerEnter={(e) => e.pointerType === "mouse" && setEncima(true)}
       onPointerLeave={() => setEncima(false)}
@@ -77,14 +79,14 @@ export function IndiceLateral({ bloques }: { bloques: Bloque[] }) {
       {/* Desplegado al final: un titular breve encima de la lista (con el ratón encima no hace falta) */}
       <Plegable abierto={desplegado && alFinalDeLaPagina}>
         <p className="whitespace-nowrap px-1.5 pb-2 pt-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--jm-tenue)]">
-          ¿Quieres volver a algo?
+          {t("¿Quieres volver a algo?")}
         </p>
       </Plegable>
       {bloques.map((b, i) => {
         const activa = actual === b.id;
         // Los textos y la rejilla de proyectos de una especialidad se nombran por su antetítulo
         const propio = b.tipo === "texto" || (b.tipo === "trabajos" && Array.isArray(b.datos.tipos) && b.datos.tipos.length);
-        const nombre = (propio ? b.datos.antetitulo || String(b.datos.titulo ?? "").replace(/\*/g, "") : NOMBRES[b.tipo]) || NOMBRES[b.tipo];
+        const nombre = (propio ? b.datos.antetitulo || String(b.datos.titulo ?? "").replace(/\*/g, "") : t(NOMBRES[b.tipo])) || t(NOMBRES[b.tipo]);
         return (
           <button
             key={b.id}

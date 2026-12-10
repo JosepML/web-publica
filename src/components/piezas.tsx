@@ -8,6 +8,7 @@ import { Icono } from "./Iconos";
 import { enfoque, img } from "./comun/imagen";
 import type { Medio } from "@/lib/datos/tipos";
 import { Editable, useEditando } from "./edicion/contexto";
+import { useIdioma, useT } from "./idioma/ProveedorIdioma";
 
 export { CURVA } from "@/styles/movimiento";
 import { CURVA } from "@/styles/movimiento";
@@ -162,6 +163,7 @@ export function Contador({ valor, decimales = 0, prefijo = "", sufijo = "" }: { 
   const ref = useRef<HTMLSpanElement>(null);
   const visto = useInView(ref, { once: true, margin: "0px" });
   const reducir = useReducir();
+  const idioma = useIdioma();
   const [n, setN] = useState(0);
 
   useEffect(() => {
@@ -177,7 +179,7 @@ export function Contador({ valor, decimales = 0, prefijo = "", sufijo = "" }: { 
   return (
     <span ref={ref} className="tabular-nums">
       {prefijo}
-      {n.toLocaleString("es-ES", { minimumFractionDigits: decimales, maximumFractionDigits: decimales })}
+      {n.toLocaleString(idioma === "en" ? "en-GB" : "es-ES", { minimumFractionDigits: decimales, maximumFractionDigits: decimales })}
       {sufijo}
     </span>
   );
@@ -202,6 +204,7 @@ export function ModalVideo({
   abierto: boolean;
   alCerrar: () => void;
 }) {
+  const t = useT();
   useEffect(() => {
     if (!abierto) return;
     const tecla = (e: KeyboardEvent) => e.key === "Escape" && alCerrar();
@@ -237,7 +240,7 @@ export function ModalVideo({
           onClick={alCerrar}
           role="dialog"
           aria-modal
-          aria-label="Reproductor de vídeo"
+          aria-label={t("Reproductor de vídeo")}
         >
           <motion.div
             className={`relative overflow-hidden rounded-[28px] border border-white/15 bg-black shadow-2xl ${
@@ -257,7 +260,7 @@ export function ModalVideo({
                 src={src ?? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
                 allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
                 allowFullScreen
-                title="Vídeo"
+                title={t("Vídeo")}
               />
             )}
           </motion.div>
@@ -265,7 +268,7 @@ export function ModalVideo({
             type="button"
             onClick={alCerrar}
             className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20"
-            aria-label="Cerrar vídeo"
+            aria-label={t("Cerrar vídeo")}
           >
             <Icono nombre="cerrar" />
           </button>
@@ -278,10 +281,11 @@ export function ModalVideo({
 
 /** Chip con punto verde que late: "Disponible para nuevos proyectos". */
 export function Disponible({ className = "" }: { className?: string }) {
+  const t = useT();
   return (
     <span className={`cristal inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium ${className}`}>
       <span className="latido h-2 w-2 rounded-full bg-[#34c759]" />
-      Disponible para nuevos proyectos
+      {t("Disponible para nuevos proyectos")}
     </span>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Bloque, DatosWeb, Proyecto } from "@/lib/datos/tipos";
-import { RUTAS } from "@/lib/rutas";
+import { useRutas, useT } from "../idioma/ProveedorIdioma";
 import { BloqueLlamada } from "../bloques/BloquesPersonales";
 import { enfoque, img } from "../comun/imagen";
 import { Enlace } from "../comun/Enlace";
@@ -65,9 +65,11 @@ export function PaginaRecreaciones({ cabecera, recreaciones, etiquetas, llamada,
 }
 
 function Ficha({ r, indice, etiquetas, alVerVideo }: { r: Recreacion; indice: number; etiquetas: Props["etiquetas"]; alVerVideo: (id: string) => void }) {
+  const RUTAS = useRutas();
+  const t = useT();
   const p = r.proyecto;
   const poster = p.poster ?? p.galeria[0]?.imagen ?? null;
-  const titulo = (clave: string, porDefecto: string) => p.titulosSeccion[clave] || porDefecto;
+  const titulo = (clave: string, porDefecto: string) => p.titulosSeccion[clave] || t(porDefecto);
   const claves = elementos(p.textos.comoLoHicimos).map(decision);
   const resultado = elementos(p.textos.elResultado);
   const derecha = indice % 2 === 1;
@@ -99,7 +101,7 @@ function Ficha({ r, indice, etiquetas, alVerVideo }: { r: Recreacion; indice: nu
                 type="button"
                 onClick={() => p.youtubeId && alVerVideo(p.youtubeId)}
                 className="group relative block aspect-video w-full overflow-hidden rounded-[22px] bg-black sm:rounded-[28px]"
-                aria-label={`Ver el vídeo de ${p.titulo}`}
+                aria-label={t("Ver el vídeo de {titulo}", { titulo: p.titulo })}
               >
                 <img src={img(poster.url, 2048)} alt={poster.alt || p.titulo} style={enfoque(poster)} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
                 {p.youtubeId && (
@@ -117,11 +119,11 @@ function Ficha({ r, indice, etiquetas, alVerVideo }: { r: Recreacion; indice: nu
           {p.youtubeId && (
             <button type="button" onClick={() => alVerVideo(p.youtubeId!)} className="boton boton-acento px-6 py-3.5 text-sm">
               <Icono nombre="play" className="h-3.5 w-3.5" />
-              Ver el vídeo
+              {t("Ver el vídeo")}
             </button>
           )}
           <Enlace href={RUTAS.proyecto(p.slug)} className="boton cristal px-6 py-3.5 text-sm">
-            Ficha completa
+            {t("Ficha completa")}
             <Icono nombre="flecha" className="h-4 w-4" />
           </Enlace>
         </div>

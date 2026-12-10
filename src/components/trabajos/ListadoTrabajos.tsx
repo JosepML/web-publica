@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { proyectosDe, tiposDe } from "@/lib/datos/seleccion";
 import type { Proyecto, Servicio } from "@/lib/datos/tipos";
+import { useT } from "../idioma/ProveedorIdioma";
 import { TarjetaProyecto } from "../bloques/BloqueTrabajos";
 import { CURVA, Revelar } from "../piezas";
 
@@ -14,6 +15,7 @@ export type Categoria = { nombre: string; tipos: string[] };
 
 /** Fila de pastillas de filtro: w-fit para ajustarse al contenido sin sobrar barra y flex-wrap para que ninguna palabra se corte en los bordes */
 function Pastillas({ id, filtros, actual, alElegir, etiqueta }: { id: string; filtros: Filtro[]; actual: string; alElegir: (s: string) => void; etiqueta: string }) {
+  const t = useT();
   return (
     <div className="cristal flex w-fit max-w-full flex-wrap gap-0.5 rounded-[20px] p-1 sm:gap-1 sm:rounded-full" role="tablist" aria-label={etiqueta}>
       {filtros.map((f) => (
@@ -37,12 +39,12 @@ function Pastillas({ id, filtros, actual, alElegir, etiqueta }: { id: string; fi
           <span className="relative">
             {f.slug === "direccion-de-fotografia" ? (
               <>
-                <span className="sm:hidden">Fotografía</span>
+                <span className="sm:hidden">{t("Fotografía")}</span>
                 <span className="hidden sm:inline">{f.nombre}</span>
               </>
-            ) : f.nombre === "Todos los tipos" ? (
+            ) : f.slug === "todos" && f.nombre === t("Todos los tipos") ? (
               <>
-                <span className="sm:hidden">Todos</span>
+                <span className="sm:hidden">{t("Todos")}</span>
                 <span className="hidden sm:inline">{f.nombre}</span>
               </>
             ) : (
@@ -62,16 +64,17 @@ function Pastillas({ id, filtros, actual, alElegir, etiqueta }: { id: string; fi
  * Solo salen los filtros que tienen algún proyecto.
  */
 export function ListadoTrabajos({ proyectos: todos, servicios, categorias }: { proyectos: Proyecto[]; servicios: Servicio[]; categorias: Record<string, Categoria[]> }) {
+  const t = useT();
   const proyectos = todos.filter((p) => p.tipo?.enListadoGeneral !== false);
   const [servicio, setServicio] = useState("todos");
   const [categoria, setCategoria] = useState("todos");
 
   const deServicio = (p: Proyecto) => servicio === "todos" || p.servicios.some((s) => s.slug === servicio);
-  const filtrosServicio = [{ slug: "todos", nombre: "Todos" }, ...servicios.filter((s) => proyectos.some((p) => p.servicios.some((x) => x.slug === s.slug)))];
+  const filtrosServicio = [{ slug: "todos", nombre: t("Todos") }, ...servicios.filter((s) => proyectos.some((p) => p.servicios.some((x) => x.slug === s.slug)))];
   const porTipo = [...new Map(proyectos.flatMap((p) => (p.tipo ? [[p.tipo.slug, { nombre: p.tipo.nombre, tipos: [p.tipo.slug] }] as const] : []))).values()];
   const delServicio = (categorias[servicio] ?? categorias.todos ?? porTipo).filter((c) => proyectos.some((p) => deServicio(p) && tiposDe(p).some((t) => c.tipos.includes(t))));
   const elegida = delServicio.find((c) => c.nombre === categoria);
-  const filtrosCategoria = [{ slug: "todos", nombre: "Todos los tipos" }, ...delServicio.map((c) => ({ slug: c.nombre, nombre: c.nombre }))];
+  const filtrosCategoria = [{ slug: "todos", nombre: t("Todos los tipos") }, ...delServicio.map((c) => ({ slug: c.nombre, nombre: c.nombre }))];
   const cumple = (p: Proyecto) => deServicio(p) && (!elegida || tiposDe(p).some((t) => elegida.tipos.includes(t)));
   // Dentro de un servicio, el orden que Josep le dio en el panel («Orden por servicio»); en «Todos», el general
   const visibles = servicio === "todos" ? proyectos.filter(cumple) : proyectosDe(proyectos, servicio).filter(cumple);
@@ -87,7 +90,7 @@ export function ListadoTrabajos({ proyectos: todos, servicios, categorias }: { p
   return (
     <>
       <Revelar retraso={0.15} className="mt-5 flex flex-col gap-2 sm:mt-10 sm:gap-3">
-        <Pastillas id="servicio" etiqueta="Filtrar por servicio" filtros={filtrosServicio} actual={servicio} alElegir={elegirServicio} />
+        <Pastillas id="servicio" etiqueta={t("Filtrar por servicio")} filtros={filtrosServicio} actual={servicio} alElegir={elegirServicio} />
         {/* Las categorías solo salen dentro de un servicio (en «Todos» eran tantas que saturaban): se despliegan
             hacia abajo con un fundido y, al cambiar de servicio, la fila se cruza con la nueva */}
         <AnimatePresence initial={false} mode="popLayout">
@@ -99,7 +102,7 @@ export function ListadoTrabajos({ proyectos: todos, servicios, categorias }: { p
               exit={{ opacity: 0, y: -6, filter: "blur(4px)" }}
               transition={{ duration: 0.45, ease: CURVA }}
             >
-              <Pastillas id="tipo" etiqueta="Filtrar por tipo" filtros={filtrosCategoria} actual={actualCategoria} alElegir={setCategoria} />
+              <Pastillas id="tipo" etiqueta={t("Filtrar por tipo")} filtros={filtrosCategoria} actual={actualCategoria} alElegir={setCategoria} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -117,7 +120,7 @@ export function ListadoTrabajos({ proyectos: todos, servicios, categorias }: { p
           {visibles.map((p) => (
             <TarjetaProyecto key={p.slug} proyecto={p} />
           ))}
-          {visibles.length === 0 && <p className="col-span-full text-[var(--jm-suave)]">No hay trabajos con este filtro.</p>}
+          {visibles.length === 0 && <p className="col-span-full text-[var(--jm-suave)]">{t("No hay trabajos con este filtro.")}</p>}
         </motion.div>
       </AnimatePresence>
     </>

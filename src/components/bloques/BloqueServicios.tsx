@@ -5,7 +5,7 @@ import { useState } from "react";
 import { imagenesDe, mediosDeServicio } from "@/lib/datos/seleccion";
 import type { Bloque, Medio, Servicio } from "@/lib/datos/tipos";
 import { lista, objeto, texto } from "@/lib/datos/util";
-import { RUTAS } from "@/lib/rutas";
+import { useRutas, useT } from "../idioma/ProveedorIdioma";
 import { Enlace } from "../comun/Enlace";
 import { usePunteroFino } from "../comun/hooks";
 import { Icono } from "../Iconos";
@@ -125,6 +125,8 @@ function Tarjeta({
   activoMovil?: boolean;
   alActivarMovil?: () => void;
 }) {
+  const RUTAS = useRutas();
+  const t = useT();
   const fino = usePunteroFino();
 
   const alPulsar = (e: React.MouseEvent) => {
@@ -186,7 +188,7 @@ function Tarjeta({
                   <div className="overflow-hidden">
                     <p className="jm-serif text-[15px] sm:text-base leading-snug text-[#ffc07a]">{s.frase}</p>
                     <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-white/90">
-                      Ver proyectos y cómo trabajo
+                      {t("Ver proyectos y cómo trabajo")}
                       <Icono nombre="flecha" className="h-3 w-3" />
                     </span>
                   </div>
@@ -219,7 +221,7 @@ function Tarjeta({
                 </Revelable>
                 {/* Siempre visible: en reposo sube el título para que no quede pegado abajo */}
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white/85 transition-[margin] duration-700 group-hover:mt-6">
-                  Ver proyectos y cómo trabajo
+                  {t("Ver proyectos y cómo trabajo")}
                   <Icono nombre="flecha" className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" />
                 </span>
               </div>
@@ -237,6 +239,8 @@ function Tarjeta({
  */
 export function BloqueFilmmaker({ bloque }: { bloque: Bloque }) {
   const { proyectos, medios } = useDatos();
+  const RUTAS = useRutas();
+  const t = useT();
   const piezas = lista(bloque.datos.piezas).flatMap((x) => {
     const o = objeto(x);
     const p = proyectos.find((y) => y.id === o.proyecto || y.slug === o.proyecto);
@@ -257,7 +261,7 @@ export function BloqueFilmmaker({ bloque }: { bloque: Bloque }) {
                 href={texto(enlace.href)}
                 className="boton w-fit border border-[var(--jm-borde)] px-4 py-2 text-xs hover:bg-[var(--jm-cristal)] sm:px-5 sm:py-2.5 sm:text-sm"
               >
-                {texto(enlace.texto) || "Ver más"}
+                {texto(enlace.texto) || t("Ver más")}
                 <Icono nombre="flecha" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </Link>
             </Revelar>
@@ -267,7 +271,7 @@ export function BloqueFilmmaker({ bloque }: { bloque: Bloque }) {
           {piezas.map(({ proyecto: p, ...f }, i) => {
             return (
               <Revelar key={`${f.nombre}-${i}`} retraso={(i % 3) * 0.06}>
-                <Enlace href={f.href || RUTAS.proyecto(p!.slug)} fundido={!!f.href} className="block" aria-label={f.href ? `${f.nombre}: cómo trabajo y proyectos` : `${f.nombre}: ver ${p?.titulo}`}>
+                <Enlace href={f.href || RUTAS.proyecto(p!.slug)} fundido={!!f.href} className="block" aria-label={f.href ? t("{nombre}: cómo trabajo y proyectos", { nombre: f.nombre }) : t("{nombre}: ver {titulo}", { nombre: f.nombre, titulo: p?.titulo ?? "" })}>
                   <TarjetaFoto suave imagenes={f.foto ? [f.foto] : []} medios={f.medio ? [f.medio] : undefined} ancho={1200} className="aspect-[16/11] sm:aspect-[16/10] lg:aspect-auto lg:h-[min(26svh,280px)]">
                     {() => (
                       <div className="relative flex h-full flex-col justify-end p-3 sm:p-6 [text-shadow:0_2px_18px_rgba(0,0,0,0.55)]">

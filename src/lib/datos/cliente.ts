@@ -23,12 +23,44 @@ export const REVALIDAR = 60;
 // no dependa de quién lea (y para que el archivo de prueba se comporte igual)
 const CON_ESTADO = new Set<NombreTabla>(["servicios", "proyectos", "articulos", "paginas", "clientes", "opiniones", "canales"]);
 
-// Tablas con una fila por idioma (columna `idioma`, enlazadas por `grupo`). La web lee cada idioma por separado,
+// Tablas con una fila por idioma (columna `idioma`, enlazadas por `grupo`). Cada idioma se lee por separado,
 // para que una traducción nunca se mezcle con el original ni salga duplicada.
 const CON_IDIOMA = new Set<NombreTabla>(["servicios", "proyectos", "articulos", "paginas", "opiniones", "canales", "tipos_proyecto", "categorias_articulo"]);
 
 export type Idioma = "es" | "en";
 export const IDIOMA_PREDETERMINADO: Idioma = "es";
+
+/**
+ * Campos que se traducen en cada tabla. Todo lo demás (imágenes, orden, años, ids de YouTube, direcciones web...)
+ * sale siempre de la fila en español: así una traducción solo puede cambiar textos, nunca romper la ficha.
+ */
+const TRADUCIBLES: Partial<Record<NombreTabla, string[]>> = {
+  servicios: ["nombre", "frase", "resumen", "mirada", "titulo_mirada", "aporto", "para_quien", "con_quien", "pasos", "preguntas", "llamada", "seo_titulo", "seo_descripcion"],
+  proyectos: ["titulo", "papel", "tarjeta", "historia", "mi_papel", "como_lo_hicimos", "el_reto", "el_resultado", "frase", "titulos_seccion", "premios", "galeria", "detras_de_camaras", "videos", "seo_titulo", "seo_descripcion"],
+  paginas: ["titulo", "seo_titulo", "seo_descripcion"],
+  articulos: ["titulo", "extracto", "contenido", "seo_titulo", "seo_descripcion"],
+  opiniones: ["texto", "contexto"],
+  canales: ["nombre", "texto", "cifra"],
+  tipos_proyecto: ["nombre"],
+  categorias_articulo: ["nombre"],
+};
+
+/** Un campo «vacío» no pisa al español: cae al texto original */
+const vacio = (v: unknown) =>
+  v === null || v === undefined || (typeof v === "string" && v.trim() === "") || (Array.isArray(v) && v.length === 0) || (typeof v === "object" && !Array.isArray(v) && Object.keys(v as object).length === 0);
+
+type Cruda = Record<string, unknown>;
+
+let traducciones: Record<string, Cruda[]> | null | undefined;
+/** Archivo local con traducciones (JM_TRADUCCIONES) para ver el inglés antes de cargarlo en la base de datos */
+async function filasLocales(tabla: NombreTabla): Promise<Cruda[]> {
+  const ruta = process.env.JM_TRADUCCIONES;
+  if (!ruta) return [];
+  traducciones ??= JSON.parse(await readFile(ruta, "utf8")) as Record<string, Cruda[]>;
+  return traducciones[tabla] ?? [];
+}
+
+const publicada = (tabla: NombreTabla, f: Cruda) => !CON_ESTADO.has(tabla) || f.estado === "publicado" || f.estado === undefined;
 
 let supabase: ReturnType<typeof createClient<Database>> | null = null;
 
@@ -39,22 +71,40 @@ function cliente() {
   return supabase;
 }
 
-async function leer<T extends NombreTabla>(tabla: T, idioma: Idioma): Promise<Fila<T>[]> {
+async function leerCruda(tabla: NombreTabla, idioma: Idioma): Promise<Cruda[]> {
   const prueba = process.env.JM_DATOS_PRUEBA;
   if (prueba) {
-    const todo = JSON.parse(await readFile(prueba, "utf8")) as Record<string, Record<string, unknown>[]>;
+    const todo = JSON.parse(await readFile(prueba, "utf8")) as Record<string, Cruda[]>;
     const lista = todo[tabla] ?? [];
-    const delIdioma = CON_IDIOMA.has(tabla) ? lista.filter((f) => (f.idioma ?? "es") === idioma) : lista;
-    return (CON_ESTADO.has(tabla) ? delIdioma.filter((f) => f.estado === "publicado") : delIdioma) as Fila<T>[];
+    const delIdioma = CON_IDIOMA.has(tabla) ? lista.filter((f) => ((f.idioma as string) ?? "es") === idioma) : lista;
+    return CON_ESTADO.has(tabla) ? delIdioma.filter((f) => f.estado === "publicado") : delIdioma;
   }
   let consulta = cliente().from(tabla).select("*");
   if (CON_IDIOMA.has(tabla)) consulta = consulta.eq("idioma" as never, idioma as never);
   const { data, error } = await (CON_ESTADO.has(tabla) ? consulta.eq("estado" as never, "publicado" as never) : consulta);
   if (error) throw new Error(`No se pudo leer «${tabla}» de la base de datos: ${error.message}`);
-  return (data ?? []) as unknown as Fila<T>[];
+  return (data ?? []) as unknown as Cruda[];
 }
 
-/** Todas las filas visibles para el público de una tabla. */
+async function leer<T extends NombreTabla>(tabla: T, idioma: Idioma): Promise<Fila<T>[]> {
+  const es = await leerCruda(tabla, "es");
+  // Tablas sin idioma (bloques, ajustes...): las filas de la base de datos y, si las hay, las del archivo local
+  if (!CON_IDIOMA.has(tabla)) return [...es, ...(await filasLocales(tabla))] as unknown as Fila<T>[];
+  if (idioma === "es") return es as unknown as Fila<T>[];
+  // Inglés: cada fila en español, con sus textos sustituidos por los de su traducción (misma `grupo`) cuando existen.
+  // La fila conserva el id del español (de él cuelgan proyectos, servicios y bloques); el de la traducción va en `id_idioma`.
+  const en = [...(await leerCruda(tabla, idioma)), ...(await filasLocales(tabla)).filter((f) => publicada(tabla, f))];
+  const campos = TRADUCIBLES[tabla] ?? [];
+  return es.map((fila) => {
+    const t = en.find((x) => x.grupo === fila.grupo);
+    if (!t) return fila;
+    const fusion: Cruda = { ...fila, id_idioma: t.id };
+    for (const c of campos) if (!vacio(t[c])) fusion[c] = t[c];
+    return fusion;
+  }) as unknown as Fila<T>[];
+}
+
+/** Todas las filas visibles para el público de una tabla, en un idioma. */
 export async function filas<T extends NombreTabla>(tabla: T, idioma: Idioma = IDIOMA_PREDETERMINADO): Promise<Fila<T>[]> {
   return leer(tabla, idioma);
 }

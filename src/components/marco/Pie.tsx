@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { abrirConfiguracionCookies } from "@/components/legales/ConsentimientoCookies";
 import type { Ajustes } from "@/lib/datos/tipos";
-import { RUTAS } from "@/lib/rutas";
+import { useRutas, useT } from "@/components/idioma/ProveedorIdioma";
 
 /** Pie de todas las páginas: nombre, lo que hace, dónde, enlaces legales y las redes de los ajustes. */
 export function Pie({ ajustes }: { ajustes: Ajustes }) {
+  const RUTAS = useRutas();
+  const t = useT();
   const redes = [
     { nombre: "Instagram", url: ajustes.redes.instagram },
     { nombre: "YouTube", url: ajustes.redes.youtube },
@@ -33,20 +35,20 @@ export function Pie({ ajustes }: { ajustes: Ajustes }) {
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--jm-tenue)]">
           <Link href={RUTAS.avisoLegal} className="transition-colors hover:text-[var(--jm-suave)]">
-            Aviso legal
+            {t("Aviso legal")}
           </Link>
           <Link href={RUTAS.privacidad} className="transition-colors hover:text-[var(--jm-suave)]">
-            Privacidad
+            {t("Privacidad")}
           </Link>
           <Link href={RUTAS.cookies} className="transition-colors hover:text-[var(--jm-suave)]">
-            Cookies
+            {t("Cookies")}
           </Link>
           <button
             type="button"
             onClick={abrirConfiguracionCookies}
             className="cursor-pointer transition-colors hover:text-[var(--jm-suave)]"
           >
-            Configurar cookies
+            {t("Configurar cookies")}
           </button>
         </div>
       </div>

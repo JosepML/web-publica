@@ -4,18 +4,19 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import { enviarContacto, type EstadoContacto } from "@/lib/contacto/enviar";
-import { RUTAS } from "@/lib/rutas";
+import { useIdioma, useRutas, useT } from "@/components/idioma/ProveedorIdioma";
 import { Icono } from "../Iconos";
 
 const CAMPO =
   "w-full rounded-xl border border-white/12 bg-black/20 px-3.5 py-2.5 text-sm font-normal text-[var(--jm-texto)] outline-none transition-[border-color,background-color,box-shadow] duration-300 placeholder:text-[var(--jm-tenue)] hover:border-white/25 focus:border-[var(--jm-acento)] focus:bg-black/30 focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--jm-acento)_22%,transparent)] sm:rounded-2xl sm:px-4 sm:py-3.5 sm:text-base";
 
 function Etiqueta({ texto, opcional, llena, children }: { texto: string; opcional?: boolean; llena?: boolean; children: React.ReactNode }) {
+  const t = useT();
   return (
     <label className={`grid gap-2 ${llena ? "h-full grid-rows-[auto_1fr]" : ""} text-left text-sm font-medium text-[var(--jm-suave)]`}>
       <span>
         {texto}
-        {opcional && <span className="ml-2 text-xs font-normal text-[var(--jm-tenue)]">opcional</span>}
+        {opcional && <span className="ml-2 text-xs font-normal text-[var(--jm-tenue)]">{t("opcional")}</span>}
       </span>
       {children}
     </label>
@@ -55,6 +56,9 @@ type Props = {
 
 export function FormularioContacto({ opciones, marcados = [], valor, alCambiar, origen = "contacto", nota }: Props) {
   const router = useRouter();
+  const RUTAS = useRutas();
+  const idioma = useIdioma();
+  const t = useT();
   const [estado, accion, enviando] = useActionState<EstadoContacto, FormData>(enviarContacto, {});
   const [propios, setPropios] = useState<string[]>(marcados);
 
@@ -75,24 +79,25 @@ export function FormularioContacto({ opciones, marcados = [], valor, alCambiar, 
       <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,var(--jm-orbe-a),transparent)] opacity-70" />
       <p className="relative flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--jm-suave)]">
         <Icono nombre="correo" className="h-4 w-4 text-[var(--jm-acento)]" />
-        Mensaje directo
+        {t("Mensaje directo")}
       </p>
 
       <input type="hidden" name="origen" value={origen} />
+      <input type="hidden" name="idioma" value={idioma} />
       <input type="hidden" name="servicio" value={elegidos.join(", ")} />
 
       <div className="relative grid gap-3.5 sm:grid-cols-2 sm:gap-6">
-        <Etiqueta texto="Nombre">
-          <input name="nombre" required minLength={2} autoComplete="name" placeholder="Cómo te llamas" className={CAMPO} />
+        <Etiqueta texto={t("Nombre")}>
+          <input name="nombre" required minLength={2} autoComplete="name" placeholder={t("Cómo te llamas")} className={CAMPO} />
         </Etiqueta>
-        <Etiqueta texto="Correo">
-          <input name="correo" type="email" required autoComplete="email" placeholder="tu@correo.com" className={CAMPO} />
+        <Etiqueta texto={t("Correo")}>
+          <input name="correo" type="email" required autoComplete="email" placeholder={t("tu@correo.com")} className={CAMPO} />
         </Etiqueta>
       </div>
 
       <fieldset className="relative grid gap-3">
         <legend className="mb-1 text-sm font-medium text-[var(--jm-suave)]">
-          ¿Qué tienes en mente?<span className="ml-2 text-xs font-normal text-[var(--jm-tenue)]">opcional, puedes elegir varias</span>
+          {t("¿Qué tienes en mente?")}<span className="ml-2 text-xs font-normal text-[var(--jm-tenue)]">{t("opcional, puedes elegir varias")}</span>
         </legend>
         <div className="flex flex-wrap gap-2">
           {opciones.map((t) => (
@@ -102,21 +107,21 @@ export function FormularioContacto({ opciones, marcados = [], valor, alCambiar, 
       </fieldset>
 
       <div className="relative grid flex-1">
-        <Etiqueta texto="Cuéntame tu proyecto" llena>
+        <Etiqueta texto={t("Cuéntame tu proyecto")} llena>
           <textarea
             name="mensaje"
             required
             minLength={10}
             rows={5}
-            placeholder="Qué quieres contar, para quién y para cuándo. Cuanto más me cuentes, mejor."
+            placeholder={t("Qué quieres contar, para quién y para cuándo. Cuanto más me cuentes, mejor.")}
             className={`${CAMPO} h-full min-h-24 resize-none leading-relaxed sm:min-h-32`}
           />
         </Etiqueta>
       </div>
 
       <div className="relative grid">
-        <Etiqueta texto="Teléfono" opcional>
-          <input name="telefono" type="tel" autoComplete="tel" placeholder="Si prefieres que te llame" className={CAMPO} />
+        <Etiqueta texto={t("Teléfono")} opcional>
+          <input name="telefono" type="tel" autoComplete="tel" placeholder={t("Si prefieres que te llame")} className={CAMPO} />
         </Etiqueta>
       </div>
 
@@ -126,9 +131,9 @@ export function FormularioContacto({ opciones, marcados = [], valor, alCambiar, 
           <Icono nombre="check" className="h-3.5 w-3.5 scale-50 text-white opacity-0 transition-[transform,opacity] duration-200" />
         </span>
         <span>
-          Acepto que guardes mis datos para responderme. Solo los uso para eso.{" "}
+          {t("Acepto que guardes mis datos para responderme. Solo los uso para eso.")}{" "}
           <Link href={RUTAS.privacidad} className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-[var(--jm-texto)]">
-            Política de privacidad
+            {t("Política de privacidad")}
           </Link>
           .
         </span>
@@ -142,10 +147,10 @@ export function FormularioContacto({ opciones, marcados = [], valor, alCambiar, 
 
       <div className="relative flex flex-wrap items-center gap-x-6 gap-y-3">
         <button type="submit" disabled={enviando} className="boton boton-acento group px-6 py-3 text-sm disabled:opacity-60 sm:px-8 sm:py-4 sm:text-base">
-          {enviando ? "Enviando…" : "Enviar mensaje"}
+          {enviando ? t("Enviando…") : t("Enviar mensaje")}
           {!enviando && <Icono nombre="flecha" className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />}
         </button>
-        <p className="text-xs text-[var(--jm-tenue)]">{nota ?? "Te respondo personalmente, normalmente en menos de 24 horas."}</p>
+        <p className="text-xs text-[var(--jm-tenue)]">{nota ?? t("Te respondo personalmente, normalmente en menos de 24 horas.")}</p>
       </div>
     </form>
   );

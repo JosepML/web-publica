@@ -9,6 +9,7 @@ import { enfoque } from "../comun/imagen";
 import { VideoFondo } from "../comun/VideoFondo";
 import { Icono } from "../Iconos";
 import { Editable, useEditando } from "../edicion/contexto";
+import { useRutas, useT } from "../idioma/ProveedorIdioma";
 import { useDatos, useMedio } from "../marco/DatosWeb";
 import { CURVA, Disponible, ModalVideo } from "../piezas";
 import { objeto, texto, textos } from "@/lib/datos/util";
@@ -23,6 +24,8 @@ const PAPELES = ["director de fotografía", "filmmaker", "editor"];
 export function BloquePortada({ bloque }: { bloque: Bloque }) {
   const { antetitulo, titulo = "", texto: entradilla } = bloque.datos;
   const { ajustes } = useDatos();
+  const t = useT();
+  const RUTAS = useRutas();
   const video = objeto(bloque.datos.video);
   const youtubeId = texto(video.youtubeId) || null;
   const poster = useMedio(video.poster);
@@ -139,7 +142,7 @@ export function BloquePortada({ bloque }: { bloque: Bloque }) {
               >
                 {/* "Soy" en la letra base, discreto; la palabra que rota en la cursiva artística, más grande */}
                 <p className="flex items-baseline gap-[0.3em] text-[clamp(1.3rem,2.4vw,2.4rem)] font-bold leading-none tracking-[-0.03em] text-white">
-                  Soy <PalabraRotatoria palabras={papeles.length ? papeles : PAPELES} />
+                  {t("Soy")} <PalabraRotatoria palabras={papeles.length ? papeles : PAPELES.map((p) => t(p))} />
                 </p>
                 {(entradilla || editando) && (
                   <p className="mt-3 max-w-lg text-[17px] leading-[1.6] text-white/80 [text-wrap:pretty] sm:text-lg">
@@ -165,14 +168,14 @@ export function BloquePortada({ bloque }: { bloque: Bloque }) {
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-black">
                     <Icono nombre="play" className="ml-0.5 h-3 w-3" />
                   </span>
-                  Ver reel
+                  {t("Ver reel")}
                 </button>
                 )}
                 <Link href="#trabajos" className="boton border border-white/25 bg-white/10 px-4 py-2.5 text-xs text-white backdrop-blur-xl hover:bg-white/20 sm:px-6 sm:py-3.5 sm:text-sm">
-                  Ver trabajos
+                  {t("Ver trabajos")}
                 </Link>
-                <Link href="/contacto" className="boton boton-acento px-4 py-2.5 text-xs sm:px-6 sm:py-3.5 sm:text-sm">
-                  Hablemos
+                <Link href={RUTAS.contacto} className="boton boton-acento px-4 py-2.5 text-xs sm:px-6 sm:py-3.5 sm:text-sm">
+                  {t("Hablemos")}
                   <Icono nombre="flecha" className="h-4 w-4" />
                 </Link>
               </motion.div>
@@ -182,7 +185,7 @@ export function BloquePortada({ bloque }: { bloque: Bloque }) {
           {/* Indicador de scroll: una línea fina por la que baja una luz */}
           <motion.a
             href="#servicios"
-            aria-label="Bajar"
+            aria-label={t("Bajar")}
             style={{ opacity: opPista }}
             className="absolute bottom-2 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-white/70 sm:bottom-5 sm:flex"
             initial={{ opacity: 0 }}
@@ -198,7 +201,7 @@ export function BloquePortada({ bloque }: { bloque: Bloque }) {
                 />
               )}
             </span>
-            Desliza
+            {t("Desliza")}
           </motion.a>
         </motion.div>
       </div>

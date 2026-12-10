@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { laurel } from "@/lib/datos/seleccion";
 import type { Proyecto, Servicio } from "@/lib/datos/tipos";
-import { RUTAS } from "@/lib/rutas";
+import { useRutas, useT } from "../idioma/ProveedorIdioma";
 import { useReducir } from "../comun/hooks";
 import { enfoque, img } from "../comun/imagen";
 import { Enlace } from "../comun/Enlace";
@@ -56,6 +56,8 @@ function Fila({ etiqueta, children }: { etiqueta: string; children: React.ReactN
  */
 export function FichaProyecto({ proyecto: p, siguiente, servicios }: { proyecto: Proyecto; siguiente: Proyecto | null; servicios: Servicio[] }) {
   const reducir = useReducir();
+  const RUTAS = useRutas();
+  const t = useT();
   const [video, setVideo] = useState(false);
   // Vídeo principal propio (alojado fuera de YouTube): hace de «Ver completo» y no se repite en «Más vídeos»
   // Vídeo propio en Cloudflare R2 (o archivo propio en la base de datos).
@@ -85,16 +87,16 @@ export function FichaProyecto({ proyecto: p, siguiente, servicios }: { proyecto:
   const premio = laurel(p);
   const fotos = p.galeria.map((g) => g.imagen.url);
   const delProyecto = servicios.filter((s) => p.servicios.some((x) => x.slug === s.slug));
-  const titulo = (clave: string, porDefecto: string) => p.titulosSeccion[clave] || porDefecto;
+  const titulo = (clave: string, porDefecto: string) => p.titulosSeccion[clave] || t(porDefecto);
   // Solo los datos que existen: una ficha nunca enseña «Pendiente»
   const ficha = (
     [
-      ["Año", p.anio ? String(p.anio) : ""],
-      ["Tipo", p.tipo?.nombre ?? ""],
-      ["Dirección", p.direccion],
-      ["Productora", p.productora],
-      ["Mi papel", p.papel],
-      ["Cámara", p.camara],
+      [t("Año"), p.anio ? String(p.anio) : ""],
+      [t("Tipo"), p.tipo?.nombre ?? ""],
+      [t("Dirección"), p.direccion],
+      [t("Productora"), p.productora],
+      [t("Mi papel"), p.papel],
+      [t("Cámara"), p.camara],
     ] as [string, string][]
   ).filter(([, v]) => v.trim());
   const historia = parrafos(p.textos.historia);
@@ -152,7 +154,7 @@ export function FichaProyecto({ proyecto: p, siguiente, servicios }: { proyecto:
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-black">
                 <Icono nombre="play" className="ml-0.5 h-3 w-3" />
               </span>
-              Ver completo
+              {t("Ver completo")}
             </motion.button>
           )}
         </div>
@@ -270,11 +272,11 @@ export function FichaProyecto({ proyecto: p, siguiente, servicios }: { proyecto:
                     type="button"
                     onClick={() => setFoto(i)}
                     className="group relative block aspect-video w-full overflow-hidden rounded-[18px] bg-black"
-                    aria-label={`Ver el fotograma ${i + 1} en grande`}
+                    aria-label={t("Ver el fotograma {n} en grande", { n: i + 1 })}
                   >
                     <img
                       src={img(g.imagen.url, 828)}
-                      alt={g.pie || g.imagen.alt || `Fotograma de ${p.titulo}`}
+                      alt={g.pie || g.imagen.alt || t("Fotograma de {titulo}", { titulo: p.titulo })}
                       loading="lazy"
                       decoding="async"
                       style={enfoque(g.imagen)}
@@ -310,11 +312,11 @@ export function FichaProyecto({ proyecto: p, siguiente, servicios }: { proyecto:
                 </p>
               )}
               <h2 className="mt-2 text-3xl font-extrabold leading-[1.1] tracking-[-0.04em] sm:text-4xl">
-                <TituloConAcento texto="¿Quieres algo así para tu proyecto?" />
+                <TituloConAcento texto={t("¿Quieres algo así para tu proyecto?")} />
               </h2>
             </div>
             <Link href={RUTAS.contacto} className="boton boton-acento relative self-start px-7 py-3.5 text-sm sm:self-auto">
-              Hablemos
+              {t("Hablemos")}
               <Icono nombre="flecha" className="h-4 w-4" />
             </Link>
           </div>
@@ -325,7 +327,7 @@ export function FichaProyecto({ proyecto: p, siguiente, servicios }: { proyecto:
       {siguiente && (
         <section className="px-4 py-24 sm:px-8">
           <div className="mx-auto max-w-7xl">
-            <p className="mb-4 text-sm font-semibold text-[var(--jm-suave)]">Siguiente proyecto</p>
+            <p className="mb-4 text-sm font-semibold text-[var(--jm-suave)]">{t("Siguiente proyecto")}</p>
             <Enlace href={RUTAS.proyecto(siguiente.slug)} className="group block">
               <div data-radio data-foco className="relative aspect-[2.39/1] overflow-hidden rounded-[40px] bg-black">
                 {siguiente.poster && (

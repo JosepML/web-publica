@@ -54,10 +54,10 @@ export function fotogramas(p: Proyecto, cuantas = 4): string[] {
 export const laurel = (p: Proyecto) => p.premios[0] ?? null;
 
 /** Fecha AAAA-MM-DD → «13 may 2025» */
-export function fechaCorta(iso: string) {
+export function fechaCorta(iso: string, idioma: "es" | "en" = "es") {
   const [a, m, d] = iso.split("-").map(Number);
   if (!a || !m || !d) return iso;
-  return new Date(Date.UTC(a, m - 1, d)).toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).replace(".", "");
+  return new Date(Date.UTC(a, m - 1, d)).toLocaleDateString(idioma === "en" ? "en-GB" : "es-ES", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).replace(".", "");
 }
 
 /** Todos los tipos en los que sale un proyecto: el suyo y sus categorías extra */

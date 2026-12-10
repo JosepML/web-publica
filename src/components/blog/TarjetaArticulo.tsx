@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { fechaCorta } from "@/lib/datos/seleccion";
 import type { Articulo } from "@/lib/datos/tipos";
-import { RUTAS } from "@/lib/rutas";
+import { useIdioma, useRutas, useT } from "../idioma/ProveedorIdioma";
 import { enfoque, img } from "../comun/imagen";
 import { Icono } from "../Iconos";
 
 /** Tarjeta de un artículo (bloque Blog de Inicio, listado /blog y «Más artículos» de cada artículo). */
 export function TarjetaArticulo({ articulo: a }: { articulo: Articulo }) {
+  const RUTAS = useRutas();
+  const t = useT();
+  const idioma = useIdioma();
   return (
     <>
       {/* Móvil: panel horizontal compacto para que quepan los 3 en una pantalla */}
@@ -30,14 +33,14 @@ export function TarjetaArticulo({ articulo: a }: { articulo: Articulo }) {
         </div>
         <div className="flex min-w-0 flex-1 flex-col justify-center">
           <div className="flex items-center gap-2 text-[10px] text-[var(--jm-tenue)]">
-            <time dateTime={a.fecha}>{fechaCorta(a.fecha)}</time>
+            <time dateTime={a.fecha}>{fechaCorta(a.fecha, idioma)}</time>
             {a.categoria && <span className="font-semibold text-[var(--jm-acento)]">· {a.categoria.nombre}</span>}
           </div>
           <h3 className="mt-1 line-clamp-2 text-xs font-bold leading-snug tracking-[-0.015em] text-[var(--jm-texto)]">
             {a.titulo}
           </h3>
           <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--jm-acento)]">
-            Leer
+            {t("Leer")}
             <Icono nombre="flecha" className="h-3 w-3" />
           </span>
         </div>
@@ -65,12 +68,12 @@ export function TarjetaArticulo({ articulo: a }: { articulo: Articulo }) {
         </div>
         <div className="flex flex-1 flex-col p-5 sm:p-6">
           <p className="text-xs text-[var(--jm-tenue)]">
-            <time dateTime={a.fecha}>{fechaCorta(a.fecha)}</time>
+            <time dateTime={a.fecha}>{fechaCorta(a.fecha, idioma)}</time>
           </p>
           <h3 className="mt-2 text-xl font-extrabold leading-snug tracking-[-0.03em]">{a.titulo}</h3>
           <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--jm-suave)]">{a.extracto}</p>
           <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--jm-acento)]">
-            Leer
+            {t("Leer")}
             <Icono nombre="flecha" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </span>
         </div>

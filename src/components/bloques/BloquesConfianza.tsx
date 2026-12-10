@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "../idioma/ProveedorIdioma";
 import { motion, useInView } from "motion/react";
 import { useRef, useState } from "react";
 import type { Bloque, Cliente, Opinion as DatoOpinion } from "@/lib/datos/tipos";
@@ -19,6 +20,7 @@ const TIPOS_PREMIO = ["ganado", "podio"];
  * de cristal. Las cifras están en los datos del bloque: [{ valor, decimales?, prefijo?, sufijo?, unidad, texto }].
  */
 export function BloqueCifras({ bloque }: { bloque: Bloque }) {
+  const t = useT();
   const { proyectos, canales } = useDatos();
   const cifras = lista(bloque.datos.cifras).flatMap((x) => {
     const o = objeto(x);
@@ -68,7 +70,7 @@ export function BloqueCifras({ bloque }: { bloque: Bloque }) {
                   <Icono nombre="play" className="ml-0.5 h-4 w-4 sm:h-6 sm:w-6" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--jm-tenue)] sm:text-[11px] sm:tracking-[0.16em]">Canal de YouTube</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--jm-tenue)] sm:text-[11px] sm:tracking-[0.16em]">{t("Canal de YouTube")}</p>
                   <p className="mt-0.5 text-base font-bold tracking-[-0.03em] sm:mt-1 sm:text-2xl">{c.nombre}</p>
                   {c.cifra && <p className="text-xs font-semibold text-[var(--jm-texto)] sm:text-sm">{c.cifra}</p>}
                   <p className="mt-1 text-xs leading-relaxed text-[var(--jm-suave)] sm:mt-2 sm:text-sm">{c.texto}</p>
@@ -79,7 +81,7 @@ export function BloqueCifras({ bloque }: { bloque: Bloque }) {
                       rel="noreferrer"
                       className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[var(--jm-acento)] sm:mt-4 sm:gap-1.5 sm:text-sm"
                     >
-                      Ver canal
+                      {t("Ver canal")}
                       <Icono nombre="flecha" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     </a>
                   )}
@@ -151,6 +153,7 @@ function Opinion({ texto, autor: quien, contexto: tipo }: DatoOpinion) {
  * una frase en primera persona y las marcas de los proyectos juntos.
  */
 export function BloqueClientes({ bloque }: { bloque: Bloque }) {
+  const t = useT();
   const { clientes } = useDatos();
   const principales = clientes.filter((c) => !c.conJuno);
   const juno = clientes.filter((c) => c.conJuno);
@@ -209,7 +212,7 @@ export function BloqueClientes({ bloque }: { bloque: Bloque }) {
       {juno.length > 0 && (
         <div data-punto-alto className="mx-auto mt-8 max-w-7xl px-4 text-center sm:mt-14 sm:px-8 lg:mt-[3.5svh]">
           <Revelar>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--jm-ante)] sm:text-[11px] sm:tracking-[0.28em]">En sinergia con</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--jm-ante)] sm:text-[11px] sm:tracking-[0.28em]">{t("En sinergia con")}</p>
             <p className="mt-2 text-2xl leading-none tracking-[0.16em] text-[var(--jm-juno)] sm:mt-5 sm:text-4xl">
               <span className="font-extrabold">JUNO</span>
               <span className="ml-[0.3em] font-light">MEDIA</span>
@@ -220,7 +223,7 @@ export function BloqueClientes({ bloque }: { bloque: Bloque }) {
                 href={texto(enlaceJuno.href)}
                 className="group mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--jm-texto)] transition-colors hover:text-[var(--jm-acento)] sm:mt-5 sm:gap-2 sm:text-sm"
               >
-                {texto(enlaceJuno.texto) || "Así trabajamos"}
+                {texto(enlaceJuno.texto) || t("Así trabajamos")}
                 <Icono nombre="flecha" className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1 sm:h-4 sm:w-4" />
               </Enlace>
             )}

@@ -4,7 +4,7 @@ import { animate, AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { fotogramas, laurel, mediosDeProyecto, proyectosDe, tiposDe } from "@/lib/datos/seleccion";
 import type { Bloque, Proyecto } from "@/lib/datos/tipos";
-import { RUTAS } from "@/lib/rutas";
+import { useRutas, useT } from "../idioma/ProveedorIdioma";
 import { CURVA_VIAJE } from "@/styles/movimiento";
 import { Enlace } from "../comun/Enlace";
 import { SelloJuno } from "../comun/SelloJuno";
@@ -53,6 +53,8 @@ export function BloqueTrabajos({ bloque, ancla }: { bloque: Bloque; ancla?: stri
  * grande, y sus «Más vídeos».
  */
 function RejillaTipos({ bloque, cumple, maximo, orden, ancla }: { bloque: Bloque; cumple: (p: Proyecto) => boolean; maximo?: number; orden?: string[]; ancla?: string }) {
+  const RUTAS = useRutas();
+  const t = useT();
   const { proyectos } = useDatos();
   const editando = useEditando();
   const de = proyectos.filter(cumple).slice(0, maximo);
@@ -63,7 +65,7 @@ function RejillaTipos({ bloque, cumple, maximo, orden, ancla }: { bloque: Bloque
     <section id={ancla} className="px-4 py-8 sm:px-8 sm:py-24 lg:py-[5svh]">
       <div className="mx-auto max-w-7xl">
         <Titular antetitulo={bloque.datos.antetitulo} titulo={bloque.datos.titulo} texto={bloque.datos.texto} />
-        {!de.length && <p className="mt-8 text-[var(--jm-suave)]">Todavía no hay proyectos publicados de este tipo.</p>}
+        {!de.length && <p className="mt-8 text-[var(--jm-suave)]">{t("Todavía no hay proyectos publicados de este tipo.")}</p>}
         {primero && (
           <Revelar className="mt-5 sm:mt-10 lg:mt-[4svh]">
             <ProyectoAncho proyecto={primero} />
@@ -81,7 +83,7 @@ function RejillaTipos({ bloque, cumple, maximo, orden, ancla }: { bloque: Bloque
         {primero && !resto.length && <Mosaico proyecto={primero} />}
         {primero && !resto.length && primero.videos.length > 0 && (
           <div className="mt-16">
-            <h3 className="text-2xl font-extrabold tracking-[-0.035em] sm:text-3xl">{primero.titulosSeccion.mas_videos || "Más vídeos"}</h3>
+            <h3 className="text-2xl font-extrabold tracking-[-0.035em] sm:text-3xl">{primero.titulosSeccion.mas_videos || t("Más vídeos")}</h3>
             <div className="mt-6">
               <RejillaVideos videos={primero.videos} />
             </div>
@@ -94,9 +96,11 @@ function RejillaTipos({ bloque, cumple, maximo, orden, ancla }: { bloque: Bloque
 
 /** Un proyecto a lo ancho, en formato cine: la portada crece hasta la cabecera de su ficha al entrar */
 function ProyectoAncho({ proyecto: p }: { proyecto: Proyecto }) {
+  const RUTAS = useRutas();
+  const t = useT();
   const premio = laurel(p);
   return (
-    <Enlace href={RUTAS.proyecto(p.slug)} className="group block" aria-label={`Ver ${p.titulo}`} draggable={false}>
+    <Enlace href={RUTAS.proyecto(p.slug)} className="group block" aria-label={t("Ver {titulo}", { titulo: p.titulo })} draggable={false}>
       <div data-radio data-foco className="relative aspect-[16/10] overflow-hidden rounded-[24px] bg-black shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] sm:aspect-[2.2/1] sm:rounded-[36px]">
         {p.poster && (
           <img
@@ -139,6 +143,7 @@ function ProyectoAncho({ proyecto: p }: { proyecto: Proyecto }) {
  * está en la tarjeta) y las que la página usa en otro sitio (la cabecera). Cada foto se abre en el visor.
  */
 function Mosaico({ proyecto: p }: { proyecto: Proyecto }) {
+  const t = useT();
   const { medios } = useDatos();
   const [foto, setFoto] = useState<number | null>(null);
   const todas = p.galeria.map((g) => g.imagen).filter((m) => m.id !== p.poster?.id && !medios[m.id]);
@@ -155,7 +160,7 @@ function Mosaico({ proyecto: p }: { proyecto: Proyecto }) {
             <button
               type="button"
               onClick={() => setFoto(i)}
-              aria-label={`Ver la foto ${i + 1} de ${p.titulo} en grande`}
+              aria-label={t("Ver la foto {n} de {titulo} en grande", { n: i + 1, titulo: p.titulo })}
               className="group relative block h-full w-full overflow-hidden rounded-[28px] bg-black"
             >
               <img
@@ -177,12 +182,14 @@ function Mosaico({ proyecto: p }: { proyecto: Proyecto }) {
 
 /** Los destacados de Inicio en el carrusel, con filtro por servicio */
 function Destacados({ bloque, ancla }: { bloque: Bloque; ancla?: string }) {
+  const RUTAS = useRutas();
+  const t = useT();
   const { servicios, proyectos } = useDatos();
   const [filtro, setFiltro] = useState("todos");
   const [fondo, setFondo] = useState<string | null>(null);
   // Un filtro por servicio, solo si tiene proyectos
   const filtros = [
-    { slug: "todos", nombre: "Todos" },
+    { slug: "todos", nombre: t("Todos") },
     ...servicios.filter((s) => proyectosDe(proyectos, s.slug).length).map((s) => ({ slug: s.slug, nombre: s.nombre })),
   ];
 
@@ -211,7 +218,7 @@ function Destacados({ bloque, ancla }: { bloque: Bloque; ancla?: string }) {
       <div className="relative mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:gap-6 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
         <Titular antetitulo={bloque.datos.antetitulo} titulo={bloque.datos.titulo} />
         <Revelar retraso={0.15}>
-          <div className="cristal sin-barra flex w-fit max-w-full gap-0.5 overflow-x-auto rounded-full p-1 sm:gap-1" role="tablist" aria-label="Filtrar por servicio">
+          <div className="cristal sin-barra flex w-fit max-w-full gap-0.5 overflow-x-auto rounded-full p-1 sm:gap-1" role="tablist" aria-label={t("Filtrar por servicio")}>
             {filtros.map((f) => (
               <button
                 key={f.slug}
@@ -230,7 +237,7 @@ function Destacados({ bloque, ancla }: { bloque: Bloque; ancla?: string }) {
                     transition={{ type: "spring", stiffness: 380, damping: 32, mass: 0.8 }}
                   />
                 )}
-                <span className="relative">{f.slug === "direccion-de-fotografia" ? (<><span className="sm:hidden">Fotografía</span><span className="hidden sm:inline">{f.nombre}</span></>) : f.nombre}</span>
+                <span className="relative">{f.slug === "direccion-de-fotografia" ? (<><span className="sm:hidden">{t("Fotografía")}</span><span className="hidden sm:inline">{f.nombre}</span></>) : f.nombre}</span>
               </button>
             ))}
           </div>
@@ -247,7 +254,7 @@ function Destacados({ bloque, ancla }: { bloque: Bloque; ancla?: string }) {
               href={filtro === "todos" ? RUTAS.trabajos : RUTAS.servicio(filtro)}
               className="hidden items-center gap-1.5 text-sm font-semibold text-[var(--jm-suave)] transition-colors hover:text-[var(--jm-texto)] sm:inline-flex"
             >
-              {filtro === "todos" ? "Ver todos los trabajos" : `Todo lo de ${filtros.find((f) => f.slug === filtro)?.nombre.toLowerCase()}`}
+              {filtro === "todos" ? t("Ver todos los trabajos") : t("Todo lo de {nombre}", { nombre: filtros.find((f) => f.slug === filtro)?.nombre.toLowerCase() ?? "" })}
               <Icono nombre="flecha" className="h-4 w-4" />
             </Enlace>
           }
@@ -282,6 +289,7 @@ function Carrusel({
   /** Enlace a los trabajos por servicio: va en la fila de los puntos y las flechas, no en una fila propia */
   pie: React.ReactNode;
 }) {
+  const t = useT();
   const pista = useRef<HTMLDivElement>(null);
   const ancho = useAncho(pista);
   const reducir = useReducir();
@@ -393,7 +401,7 @@ function Carrusel({
 
       {/* Indicador y flechas */}
       <div className="relative mx-auto mt-4 sm:mt-8 flex max-w-7xl items-center justify-between gap-6 px-4 sm:px-8 lg:mt-[2.5svh]">
-        <div className="flex items-center gap-1.5" role="tablist" aria-label="Proyectos">
+        <div className="flex items-center gap-1.5" role="tablist" aria-label={t("Proyectos")}>
           {proyectos.map((p, j) => (
             <button
               key={p.slug}
@@ -423,7 +431,7 @@ function Carrusel({
                 type="button"
                 onClick={() => ir(activa + dir)}
                 disabled={apagada}
-                aria-label={dir === -1 ? "Trabajo anterior" : "Trabajo siguiente"}
+                aria-label={dir === -1 ? t("Trabajo anterior") : t("Trabajo siguiente")}
                 className="cristal flex h-12 w-12 items-center justify-center rounded-full transition-[opacity,transform] duration-300 hover:scale-105 active:scale-95 disabled:opacity-30 disabled:hover:scale-100"
               >
                 <Icono nombre={dir === -1 ? "izquierda" : "derecha"} className="h-5 w-5" />
@@ -490,6 +498,8 @@ function useArrastre(pista: React.RefObject<HTMLDivElement | null>) {
 
 /** `compacta`: tarjeta estrecha (pantallas bajas): menos margen, título más pequeño y solo tipo y año arriba */
 function TarjetaCarrusel({ proyecto: p, activa, compacta }: { proyecto: Proyecto; activa: boolean; compacta: boolean }) {
+  const RUTAS = useRutas();
+  const t = useT();
   const fino = usePunteroFino();
   const [encima, setEncima] = useState(false);
   const premio = laurel(p);
@@ -500,7 +510,7 @@ function TarjetaCarrusel({ proyecto: p, activa, compacta }: { proyecto: Proyecto
       onPointerEnter={() => setEncima(true)}
       onPointerLeave={() => setEncima(false)}
       className="group block h-full"
-      aria-label={`Ver ${p.titulo}`}
+      aria-label={t("Ver {titulo}", { titulo: p.titulo })}
       draggable={false}
       tabIndex={activa ? 0 : -1}
     >
@@ -541,6 +551,8 @@ function TarjetaCarrusel({ proyecto: p, activa, compacta }: { proyecto: Proyecto
 
 /** Tarjeta de proyecto para rejillas (páginas de servicio). */
 export function TarjetaProyecto({ proyecto: p }: { proyecto: Proyecto }) {
+  const RUTAS = useRutas();
+  const t = useT();
   const fino = usePunteroFino();
   const [encima, setEncima] = useState(false);
   const premio = laurel(p);
@@ -551,7 +563,7 @@ export function TarjetaProyecto({ proyecto: p }: { proyecto: Proyecto }) {
       onPointerEnter={() => setEncima(true)}
       onPointerLeave={() => setEncima(false)}
       className="group block"
-      aria-label={`Ver ${p.titulo}`}
+      aria-label={t("Ver {titulo}", { titulo: p.titulo })}
       draggable={false}
     >
       <div

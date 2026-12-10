@@ -1,5 +1,5 @@
 import type { Ajustes, Articulo, Proyecto, Servicio } from "@/lib/datos/tipos";
-import { RUTAS } from "@/lib/rutas";
+import { type Idioma, rutasDe } from "@/lib/rutas";
 import { sinAcento, URL_SITIO, urlAbsoluta } from "@/lib/seo/url";
 
 function ScriptJsonLd({ datos }: { datos: Record<string, unknown> }) {
@@ -62,8 +62,8 @@ export function JsonLdPersona({ ajustes }: { ajustes: Ajustes }) {
 }
 
 /** Schema.org Service (+ FAQPage si tiene preguntas frecuentes) para /servicios/[slug] */
-export function JsonLdServicio({ servicio, ajustes }: { servicio: Servicio; ajustes: Ajustes }) {
-  const url = urlAbsoluta(RUTAS.servicio(servicio.slug));
+export function JsonLdServicio({ servicio, ajustes, idioma = "es" }: { servicio: Servicio; ajustes: Ajustes; idioma?: Idioma }) {
+  const url = urlAbsoluta(rutasDe(idioma).servicio(servicio.slug));
   const grafo: Record<string, unknown>[] = [
     {
       "@type": "Service",
@@ -103,8 +103,8 @@ export function JsonLdServicio({ servicio, ajustes }: { servicio: Servicio; ajus
 }
 
 /** Schema.org CreativeWork para la ficha de un proyecto (/trabajos/[slug]) */
-export function JsonLdProyecto({ proyecto, ajustes }: { proyecto: Proyecto; ajustes?: Ajustes }) {
-  const url = urlAbsoluta(RUTAS.proyecto(proyecto.slug));
+export function JsonLdProyecto({ proyecto, ajustes, idioma = "es" }: { proyecto: Proyecto; ajustes?: Ajustes; idioma?: Idioma }) {
+  const url = urlAbsoluta(rutasDe(idioma).proyecto(proyecto.slug));
   const imagen = proyecto.imagenCabecera?.url ?? proyecto.poster?.url;
   const premios = proyecto.premios
     .map((p) => [p.nombre, p.festival, p.anio].filter(Boolean).join(" · "))
@@ -131,8 +131,8 @@ export function JsonLdProyecto({ proyecto, ajustes }: { proyecto: Proyecto; ajus
 }
 
 /** Schema.org BlogPosting / Article para un artículo del blog (/blog/[slug]) */
-export function JsonLdArticulo({ articulo, ajustes }: { articulo: Articulo; ajustes?: Ajustes }) {
-  const url = urlAbsoluta(RUTAS.articulo(articulo.slug));
+export function JsonLdArticulo({ articulo, ajustes, idioma = "es" }: { articulo: Articulo; ajustes?: Ajustes; idioma?: Idioma }) {
+  const url = urlAbsoluta(rutasDe(idioma).articulo(articulo.slug));
   return (
     <ScriptJsonLd
       datos={{

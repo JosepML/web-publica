@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Montserrat } from "next/font/google";
+import { RaizHtml } from "@/components/idioma/RaizHtml";
 import { BarraPrototipos } from "./_comun/BarraPrototipos";
 import { ProveedorTransicion } from "./_comun/Transicion";
 import "./prototipos.css";
@@ -16,11 +17,13 @@ export const metadata: Metadata = {
 
 export default function LayoutPrototipos({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${base.variable} ${acento.variable}`}>
-      <ProveedorTransicion>
-        {children}
-        <BarraPrototipos />
-      </ProveedorTransicion>
-    </div>
+    <RaizHtml lang="es">
+      <div className={`${base.variable} ${acento.variable}`}>
+        <ProveedorTransicion>
+          {children}
+          <BarraPrototipos />
+        </ProveedorTransicion>
+      </div>
+    </RaizHtml>
   );
 }

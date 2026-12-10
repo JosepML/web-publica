@@ -1,15 +1,15 @@
-import { filas } from "./cliente";
+import { filas, type Idioma } from "./cliente";
 import { getMedios, listaMedios, medio } from "./medios";
 import type { Premio, Proyecto, VideoExtra } from "./tipos";
 import { lista, objeto, texto } from "./util";
 
 /** Proyectos publicados (incluidas las recreaciones), en el orden de Trabajos */
-export async function getProyectos(): Promise<Proyecto[]> {
+export async function getProyectos(idioma: Idioma = "es"): Promise<Proyecto[]> {
   const [proyectos, tipos, enlaces, servicios, medios] = await Promise.all([
-    filas("proyectos"),
-    filas("tipos_proyecto"),
+    filas("proyectos", idioma),
+    filas("tipos_proyecto", idioma),
     filas("proyecto_servicios"),
-    filas("servicios"),
+    filas("servicios", idioma),
     getMedios(),
   ]);
   // Solo los servicios publicados: un proyecto no enlaza a una página de servicio que no existe
@@ -70,6 +70,6 @@ export async function getProyectos(): Promise<Proyecto[]> {
     });
 }
 
-export async function getProyecto(slug: string) {
-  return (await getProyectos()).find((p) => p.slug === slug) ?? null;
+export async function getProyecto(slug: string, idioma: Idioma = "es") {
+  return (await getProyectos(idioma)).find((p) => p.slug === slug) ?? null;
 }

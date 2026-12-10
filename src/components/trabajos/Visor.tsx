@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { useT } from "../idioma/ProveedorIdioma";
 import { marcarVideoAbierto, useReducir } from "../comun/hooks";
 import { img } from "../comun/imagen";
 import { Icono } from "../Iconos";
@@ -25,6 +26,7 @@ export function Visor({
   titulo: string;
 }) {
   const reducir = useReducir();
+  const t = useT();
   const abierto = indice !== null;
   // Sentido del último paso, para que la foto entre por el lado correcto
   const [sentido, setSentido] = useState(1);
@@ -79,7 +81,7 @@ export function Visor({
         <motion.div
           role="dialog"
           aria-modal
-          aria-label={`Fotogramas de ${titulo}`}
+          aria-label={t("Fotogramas de {titulo}", { titulo })}
           className="fixed inset-0 z-[120] bg-[#050506]/[0.96]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -92,7 +94,7 @@ export function Visor({
               <motion.img
                 key={fotos[indice]}
                 src={img(fotos[indice], 3840)}
-                alt={`Fotograma ${indice + 1} de ${titulo}`}
+                alt={t("Fotograma {n} de {titulo}", { n: indice + 1, titulo })}
                 draggable={false}
                 className="max-h-full max-w-full select-none rounded-[14px] object-contain shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)]"
                 custom={sentido}
@@ -124,7 +126,7 @@ export function Visor({
             </span>
             <button
               type="button"
-              aria-label="Cerrar"
+              aria-label={t("Cerrar")}
               onClick={() => alCambiar(null)}
               className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 transition-[background-color,transform] duration-300 hover:scale-105 hover:bg-white/20"
             >
@@ -137,7 +139,7 @@ export function Visor({
               <button
                 key={dir}
                 type="button"
-                aria-label={dir === -1 ? "Fotograma anterior" : "Fotograma siguiente"}
+                aria-label={dir === -1 ? t("Fotograma anterior") : t("Fotograma siguiente")}
                 onClick={(e) => {
                   e.stopPropagation();
                   ir(dir);

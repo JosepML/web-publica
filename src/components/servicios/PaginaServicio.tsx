@@ -5,13 +5,13 @@ import Link from "next/link";
 import { useState } from "react";
 import { fotosCabeceraDe, imagenesDe, mediosDeServicio, proyectosDe } from "@/lib/datos/seleccion";
 import type { Bloque, DatosWeb, Servicio } from "@/lib/datos/tipos";
-import { RUTAS } from "@/lib/rutas";
 import { BloqueFilmmaker, ICONOS_SERVICIO } from "../bloques/BloqueServicios";
 import { TarjetaProyecto } from "../bloques/BloqueTrabajos";
 import { BloqueLlamada } from "../bloques/BloquesPersonales";
 import { useReducir } from "../comun/hooks";
 import { enfoque, img } from "../comun/imagen";
 import { Icono } from "../Iconos";
+import { useRutas, useT } from "../idioma/ProveedorIdioma";
 import { ProveedorDatos } from "../marco/DatosWeb";
 import { CURVA, Diapositivas, Revelar, Titular } from "../piezas";
 
@@ -39,6 +39,8 @@ export function PaginaServicio({ servicio: s, datos, llamada, especialidades }: 
 
 function Contenido({ servicio: s, datos, llamada, especialidades }: { servicio: Servicio; datos: DatosWeb; llamada: Bloque | null; especialidades: Bloque | null }) {
   const reducir = useReducir();
+  const RUTAS = useRutas();
+  const t = useT();
   const proyectos = proyectosDe(datos.proyectos, s.slug);
   const otros = datos.servicios.filter((x) => x.slug !== s.slug);
   const fotos = (x: Servicio) => imagenesDe(x, datos.proyectos);
@@ -55,8 +57,8 @@ function Contenido({ servicio: s, datos, llamada, especialidades }: { servicio: 
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/30" />
         <div className="absolute inset-x-0 bottom-0 z-10 p-6 pb-10 text-white sm:p-12 sm:pb-14">
           <motion.div {...entrar(0.15)} className="flex items-center gap-3">
-            <Link href="/#servicios" className="rounded-full border border-white/20 bg-black/35 px-3.5 py-1.5 text-xs font-medium hover:bg-black/50">
-              ← Servicios
+            <Link href={`${RUTAS.inicio === "/" ? "" : RUTAS.inicio}/#servicios`} className="rounded-full border border-white/20 bg-black/35 px-3.5 py-1.5 text-xs font-medium hover:bg-black/50">
+              ← {t("Servicios")}
             </Link>
             <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-white/15">
               <Icono nombre={ICONOS_SERVICIO[s.slug] ?? "camara"} className="h-5 w-5" />
@@ -73,10 +75,10 @@ function Contenido({ servicio: s, datos, llamada, especialidades }: { servicio: 
           </motion.p>
           <motion.div {...entrar(0.45)} className="mt-7 flex flex-wrap gap-3">
             <a href="#proyectos" className="boton border border-white/25 bg-white/10 px-6 py-3.5 text-sm text-white backdrop-blur-xl hover:bg-white/20">
-              Ver proyectos
+              {t("Ver proyectos")}
             </a>
             <a href={RUTAS.contacto} className="boton boton-acento px-6 py-3.5 text-sm">
-              Hablemos de tu proyecto
+              {t("Hablemos de tu proyecto")}
               <Icono nombre="flecha" className="h-4 w-4" />
             </a>
           </motion.div>
@@ -87,7 +89,7 @@ function Contenido({ servicio: s, datos, llamada, especialidades }: { servicio: 
       {s.mirada.length > 0 && (
       <section className="px-4 py-24 sm:px-8 sm:py-32">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <Titular antetitulo="Mi mirada" titulo={s.tituloMirada || TITULO_MIRADA[s.slug] || s.nombre} />
+          <Titular antetitulo={t("Mi mirada")} titulo={s.tituloMirada || (TITULO_MIRADA[s.slug] ? t(TITULO_MIRADA[s.slug]) : s.nombre)} />
           <div className="flex flex-col gap-6">
             {s.mirada.map((parrafo, i) => (
               <Revelar key={i} retraso={i * 0.08}>
@@ -138,7 +140,7 @@ function Contenido({ servicio: s, datos, llamada, especialidades }: { servicio: 
       {proyectos.length > 0 && (
       <section id="proyectos" className="px-4 py-24 sm:px-8 sm:py-32">
         <div className="mx-auto max-w-7xl">
-          <Titular antetitulo="Proyectos" titulo={`${s.nombre} en la práctica`} />
+          <Titular antetitulo={t("Proyectos")} titulo={t("{nombre} en la práctica", { nombre: s.nombre })} />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {proyectos.map((p, i) => (
               <Revelar key={p.slug} retraso={(i % 3) * 0.06}>
@@ -154,7 +156,7 @@ function Contenido({ servicio: s, datos, llamada, especialidades }: { servicio: 
       {s.pasos.length > 0 && (
       <section className="px-4 sm:px-8">
         <div className="mx-auto max-w-7xl">
-          <Titular antetitulo="Cómo trabajamos" titulo="Paso a paso, y siempre contigo" />
+          <Titular antetitulo={t("Cómo trabajamos")} titulo={t("Paso a paso, y siempre contigo")} />
           <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {s.pasos.map((p, i) => (
               <Revelar key={p.titulo} retraso={i * 0.07}>
@@ -174,7 +176,7 @@ function Contenido({ servicio: s, datos, llamada, especialidades }: { servicio: 
       {s.preguntas.length > 0 && (
       <section className="px-4 py-24 sm:px-8 sm:py-32">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <Titular antetitulo="Preguntas frecuentes" titulo="Lo que suelen preguntarme" />
+          <Titular antetitulo={t("Preguntas frecuentes")} titulo={t("Lo que suelen preguntarme")} />
           <Revelar>
             <Preguntas preguntas={s.preguntas} />
           </Revelar>
@@ -197,7 +199,7 @@ function Contenido({ servicio: s, datos, llamada, especialidades }: { servicio: 
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 to-black/10" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-7 text-white">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">Otro servicio</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">{t("Otro servicio")}</p>
                   <p className="mt-1 text-3xl font-extrabold tracking-[-0.04em]">{o.nombre}</p>
                 </div>
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/25 bg-black/35 transition-transform duration-500 group-hover:translate-x-1">

@@ -1,22 +1,24 @@
 "use client";
 
+import { useT } from "@/components/idioma/ProveedorIdioma";
 import { useConsentimientoCookies } from "./ConsentimientoCookies";
 
 export function PanelPreferenciasCookies() {
   const { estado, cargado, guardar } = useConsentimientoCookies();
+  const t = useT();
 
   const textoEstado = !cargado
-    ? "Comprobando…"
+    ? t("Comprobando…")
     : estado === "aceptadas"
-      ? "Cookies analíticas aceptadas (Google Analytics activo)"
+      ? t("Cookies analíticas aceptadas (Google Analytics activo)")
       : estado === "rechazadas"
-        ? "Cookies analíticas rechazadas (solo cookies técnicas)"
-        : "Aún no has elegido preferencia (Google Analytics inactivo)";
+        ? t("Cookies analíticas rechazadas (solo cookies técnicas)")
+        : t("Aún no has elegido preferencia (Google Analytics inactivo)");
 
   return (
     <div className="flex flex-col gap-4 rounded-2xl border border-[var(--jm-borde)] bg-white/[0.03] p-5 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--jm-tenue)]">Estado actual</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--jm-tenue)]">{t("Estado actual")}</p>
         <p className="mt-1 font-semibold text-[var(--jm-texto)]">{textoEstado}</p>
       </div>
       <div className="flex flex-wrap gap-2.5">
@@ -29,7 +31,7 @@ export function PanelPreferenciasCookies() {
               : "border border-[var(--jm-borde)] bg-white/[0.04] text-[var(--jm-suave)] hover:text-[var(--jm-texto)]"
           }`}
         >
-          Solo técnicas (rechazar analíticas)
+          {t("Solo técnicas (rechazar analíticas)")}
         </button>
         <button
           type="button"
@@ -40,7 +42,7 @@ export function PanelPreferenciasCookies() {
               : "border border-[var(--jm-borde)] bg-white/[0.04] text-[var(--jm-suave)] hover:text-[var(--jm-texto)]"
           }`}
         >
-          Aceptar analíticas
+          {t("Aceptar analíticas")}
         </button>
       </div>
     </div>

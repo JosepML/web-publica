@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "../idioma/ProveedorIdioma";
 import { useState } from "react";
 import type { VideoExtra } from "@/lib/datos/tipos";
 import { Icono } from "../Iconos";
@@ -71,14 +72,15 @@ function Tarjeta({ video: v, vertical, alAbrir }: { video: VideoExtra; vertical:
   // Miniatura de YouTube; de un Short sale con bandas negras a los lados y el recorte vertical las quita
   const miniatura = v.id && v.tipo !== "instagram" ? `https://i.ytimg.com/vi/${v.id}/${vertical ? "hqdefault" : "maxresdefault"}.jpg` : null;
   const [rota, setRota] = useState(false);
-  const etiqueta = (v.rol && ROL[v.rol]) || ETIQUETA[v.tipo];
+  const t = useT();
+  const etiqueta = t((v.rol && ROL[v.rol]) || ETIQUETA[v.tipo]);
   return (
     <button
       type="button"
       onClick={alAbrir}
       data-foco
       className={`group relative block w-full overflow-hidden rounded-[24px] bg-black text-left text-white ${vertical ? "aspect-[9/16]" : "aspect-video"}`}
-      aria-label={`Ver ${v.titulo || "el vídeo"}`}
+      aria-label={v.titulo ? t("Ver {titulo}", { titulo: v.titulo }) : t("Ver el vídeo")}
     >
       {miniatura && !rota ? (
         <img

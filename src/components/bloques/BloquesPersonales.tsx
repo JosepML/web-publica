@@ -12,14 +12,15 @@ import { SeccionContacto } from "../contacto/SeccionContacto";
 import { FOTO_CONTACTO } from "@/lib/contacto/foto";
 import { Icono } from "../Iconos";
 import { CambiarImagen, Editable, useEditando } from "../edicion/contexto";
+import { useT } from "../idioma/ProveedorIdioma";
 import { useDatos, useMedio } from "../marco/DatosWeb";
 import { Disponible, EVENTO_SERVICIO, Parrafos, Revelar, Titular, TituloConAcento } from "../piezas";
 
 /** Enlace opcional de un bloque: { texto, href } en sus datos */
-function enlaceDe(v: unknown) {
+function enlaceDe(v: unknown, porDefecto: string) {
   const o = objeto(v);
   const href = texto(o.href);
-  return href ? { href, texto: texto(o.texto) || "Ver más" } : null;
+  return href ? { href, texto: texto(o.texto) || porDefecto } : null;
 }
 
 /**
@@ -63,12 +64,13 @@ export function BloqueProceso({ bloque }: { bloque: Bloque }) {
 
 /** Sobre mí: retrato que se inclina con el ratón y se desplaza con el scroll, y texto personal íntegro. */
 export function BloqueSobreMi({ bloque, ancla }: { bloque: Bloque; ancla?: string }) {
+  const t = useT();
   const { antetitulo, titulo, texto: cuerpo } = bloque.datos;
   const imagen = useMedio(bloque.datos.imagen);
   const papeles = textos(bloque.datos.papeles);
   const etiqueta = texto(bloque.datos.etiqueta);
   const cita = texto(bloque.datos.cita);
-  const enlace = enlaceDe(bloque.datos.enlace);
+  const enlace = enlaceDe(bloque.datos.enlace, t("Ver más"));
   const editando = useEditando();
   const ref = useRef<HTMLElement>(null);
   const reducir = useReducir();
@@ -253,10 +255,11 @@ export function BloqueSobreMi({ bloque, ancla }: { bloque: Bloque; ancla?: strin
 
 /** Últimos artículos: el contenido que Josep crea desde el panel aparece aquí solo. */
 export function BloqueBlog({ bloque, ancla }: { bloque: Bloque; ancla?: string }) {
+  const t = useT();
   const { articulos: todos } = useDatos();
   const cantidad = typeof bloque.datos.cantidad === "number" ? bloque.datos.cantidad : 3;
   const articulos = todos.slice(0, cantidad);
-  const enlace = enlaceDe(bloque.datos.enlace);
+  const enlace = enlaceDe(bloque.datos.enlace, t("Ver más"));
   if (!articulos.length) return null;
   return (
     <section id={ancla} className="scroll-mt-24 px-4 py-8 sm:px-8 sm:py-24 lg:py-[6svh]">
@@ -294,10 +297,11 @@ export function BloqueTexto({ bloque }: { bloque: Bloque }) {
 }
 
 function TarjetaTexto({ bloque }: { bloque: Bloque }) {
+  const t = useT();
   const { antetitulo, titulo = "", texto: cuerpo } = bloque.datos;
   const imagen = useMedio(bloque.datos.imagen);
   const editando = useEditando();
-  const enlace = enlaceDe(bloque.datos.enlace);
+  const enlace = enlaceDe(bloque.datos.enlace, t("Ver más"));
   return (
     <section className="px-4 py-8 sm:px-8 sm:py-20">
       <Revelar className="mx-auto max-w-5xl">

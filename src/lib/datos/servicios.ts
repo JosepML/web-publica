@@ -1,11 +1,11 @@
-import { filas } from "./cliente";
+import { filas, type Idioma } from "./cliente";
 import { getMedios, listaMedios, medio } from "./medios";
 import type { Servicio } from "./tipos";
 import { lista, objeto, texto, textos } from "./util";
 
 /** Servicios publicados, en su orden */
-export async function getServicios(): Promise<Servicio[]> {
-  const [servicios, medios] = await Promise.all([filas("servicios"), getMedios()]);
+export async function getServicios(idioma: Idioma = "es"): Promise<Servicio[]> {
+  const [servicios, medios] = await Promise.all([filas("servicios", idioma), getMedios()]);
   return servicios
     .sort((a, b) => a.orden - b.orden)
     .map((s) => ({
@@ -33,6 +33,6 @@ export async function getServicios(): Promise<Servicio[]> {
     }));
 }
 
-export async function getServicio(slug: string) {
-  return (await getServicios()).find((s) => s.slug === slug) ?? null;
+export async function getServicio(slug: string, idioma: Idioma = "es") {
+  return (await getServicios(idioma)).find((s) => s.slug === slug) ?? null;
 }

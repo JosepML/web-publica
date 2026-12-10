@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Ajustes } from "@/lib/datos/tipos";
-import { RUTAS } from "@/lib/rutas";
+import { type Idioma, rutaEnIdioma } from "@/lib/rutas";
+import { useIdioma, useRutas, useT } from "../idioma/ProveedorIdioma";
 import { CURVA, CURVA_VIAJE } from "@/styles/movimiento";
 import { usePantallaAncha, useReducir } from "../comun/hooks";
 import { Icono } from "../Iconos";
@@ -15,13 +16,39 @@ import { useAnclas, useScrollMagico } from "./scrollMagico";
 
 /** Menú principal. «Trabajos» primero (plan/contenido/fundamentos.md). Llevan a las secciones de Inicio
  *  mientras no existen sus páginas; las tareas S5 a S9 cambian cada uno a su página al crearla. */
-const ENLACES = [
-  { nombre: "Trabajos", href: RUTAS.trabajos },
-  { nombre: "Servicios", href: "/#servicios" },
-  { nombre: "Sobre mí", href: RUTAS.sobreMi },
-  { nombre: "Blog", href: RUTAS.blog },
-];
-const HABLEMOS = RUTAS.contacto;
+function useEnlaces() {
+  const RUTAS = useRutas();
+  const t = useT();
+  return [
+    { nombre: t("Trabajos"), href: RUTAS.trabajos },
+    { nombre: t("Servicios"), href: `${RUTAS.inicio === "/" ? "" : RUTAS.inicio}/#servicios` },
+    { nombre: t("Sobre mí"), href: RUTAS.sobreMi },
+    { nombre: t("Blog"), href: RUTAS.blog },
+  ];
+}
+
+/** Selector ES / EN: lleva a la misma página en el otro idioma */
+function SelectorIdioma({ className = "" }: { className?: string }) {
+  const idioma = useIdioma();
+  const ruta = usePathname();
+  const t = useT();
+  return (
+    <div role="group" aria-label={t("Idioma")} className={`flex items-center gap-0.5 rounded-full border border-[var(--jm-borde)] p-0.5 text-[11px] font-semibold tracking-[0.08em] ${className}`}>
+      {(["es", "en"] as Idioma[]).map((i) => (
+        <Link
+          key={i}
+          href={rutaEnIdioma(ruta, i)}
+          hrefLang={i}
+          lang={i}
+          aria-current={i === idioma ? "true" : undefined}
+          className={`rounded-full px-2.5 py-1.5 transition-colors ${i === idioma ? "bg-[var(--jm-texto)] text-black" : "text-[var(--jm-suave)] hover:text-[var(--jm-texto)]"}`}
+        >
+          {i.toUpperCase()}
+        </Link>
+      ))}
+    </div>
+  );
+}
 
 /** Tema fijo: la web utiliza exclusivamente la dirección visual cinematográfica oscura */
 export const useTema = () => ({ tema: "oscuro" as const, cambiarTema: () => {} });
@@ -33,10 +60,12 @@ export const useTema = () => ({ tema: "oscuro" as const, cambiarTema: () => {} }
 export function Marco({ ajustes, children }: { ajustes: Ajustes; children: React.ReactNode }) {
   const reducir = useReducir();
   const ruta = usePathname();
+  const RUTAS = useRutas();
+  const t = useT();
   useFoco();
   const ancha = usePantallaAncha();
   // Solo en Inicio y en pantalla de ordenador (en móvil el scroll es siempre 100% nativo)
-  useScrollMagico(ancha && ruta === RUTAS.inicio && !reducir);
+  useScrollMagico(ancha && (ruta.replace(/\/+$/, "") || "/") === RUTAS.inicio && !reducir);
   useAnclas(ruta);
   useAparicionImagenes();
 
@@ -46,7 +75,7 @@ export function Marco({ ajustes, children }: { ajustes: Ajustes; children: React
         href="#contenido-principal"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[var(--jm-acento)] focus:px-5 focus:py-2.5 focus:text-xs focus:font-semibold focus:text-white"
       >
-        Saltar al contenido
+        {t("Saltar al contenido")}
       </a>
       <div className="orbes" aria-hidden>
         <span />
@@ -102,6 +131,10 @@ const nombreCorto = (nombre: string) => nombre.split(" ").slice(0, 2).join(" ");
 
 function Menu({ nombre }: { nombre: string }) {
   const reducir = useReducir();
+  const RUTAS = useRutas();
+  const HABLEMOS = RUTAS.contacto;
+  const ENLACES = useEnlaces();
+  const t = useT();
   const { scrollY } = useScroll();
   const [compacto, setCompacto] = useState(false);
   const [oculto, setOculto] = useState(false);
@@ -151,7 +184,7 @@ function Menu({ nombre }: { nombre: string }) {
         onFocusCapture={() => setOculto(false)}
       >
         <nav
-          aria-label="Principal"
+          aria-label={t("Principal")}
           className={`cristal cristal-fuerte flex w-full max-w-5xl items-center justify-between rounded-full transition-all duration-500 ${
             compacto ? "py-1.5 pl-5 pr-1.5" : "py-2.5 pl-6 pr-2.5"
           }`}
@@ -177,13 +210,14 @@ function Menu({ nombre }: { nombre: string }) {
             ))}
           </div>
           <div className="flex items-center gap-1.5">
+            <SelectorIdioma className="hidden sm:flex" />
             <Link href={HABLEMOS} className="boton boton-acento hidden px-5 py-2 text-[13px] sm:inline-flex">
-              Hablemos
+              {t("Hablemos")}
             </Link>
             <button
               type="button"
               onClick={() => setAbierto((v) => !v)}
-              aria-label="Menú"
+              aria-label={t("Menú")}
               aria-expanded={abierto}
               className="flex h-9 w-9 items-center justify-center rounded-full md:hidden"
             >
@@ -257,9 +291,10 @@ function Menu({ nombre }: { nombre: string }) {
                   transition={{ duration: 0.6, ease: CURVA, delay: 0.12 + 0.06 * ENLACES.length }}
                 >
                   <Link href={HABLEMOS} onClick={() => setAbierto(false)} className="boton boton-acento w-full py-3.5 text-[15px]">
-                    Hablemos
+                    {t("Hablemos")}
                   </Link>
                 </motion.div>
+                <SelectorIdioma className="mt-4 w-fit sm:hidden" />
               </div>
             </motion.div>
           </>

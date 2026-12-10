@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { RUTAS } from "@/lib/rutas";
+import { useRutas, useT } from "../idioma/ProveedorIdioma";
 
 /**
  * Marca de los proyectos hechos bajo el sello de JUNO Media (`proyectos.con_juno`). Dice «con»: Josep trabaja
@@ -12,10 +12,12 @@ import { RUTAS } from "@/lib/rutas";
  */
 export function SelloJuno({ pequeno, className = "", enTarjeta }: { pequeno?: boolean; className?: string; enTarjeta?: boolean }) {
   const router = useRouter();
+  const RUTAS = useRutas();
+  const t = useT();
   const clases = `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 transition-colors hover:border-white/50 hover:bg-black/60 ${pequeno ? "bg-black/45 px-2.5 py-1 text-[10px] leading-none" : "bg-black/35 px-3.5 py-1.5 text-xs"} text-white ${className}`;
   const marca = (
     <>
-      <span className="font-medium text-white/65">con</span>
+      <span className="font-medium text-white/65">{t("con")}</span>
       <span className="tracking-[0.14em]">
         <span className="font-extrabold">JUNO</span>
         <span className="ml-[0.3em] font-light">MEDIA</span>
@@ -27,7 +29,7 @@ export function SelloJuno({ pequeno, className = "", enTarjeta }: { pequeno?: bo
       <span
         role="link"
         tabIndex={0}
-        aria-label="Cómo trabajo con JUNO Media"
+        aria-label={t("Cómo trabajo con JUNO Media")}
         className={`cursor-pointer ${clases}`}
         onClick={(e) => {
           e.preventDefault();
@@ -46,7 +48,7 @@ export function SelloJuno({ pequeno, className = "", enTarjeta }: { pequeno?: bo
     );
   }
   return (
-    <Link href={RUTAS.juno} aria-label="Cómo trabajo con JUNO Media" className={clases}>
+    <Link href={RUTAS.juno} aria-label={t("Cómo trabajo con JUNO Media")} className={clases}>
       {marca}
     </Link>
   );

@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
-import { URL_SITIO } from "@/lib/seo/url";
-import "./globals.css";
+import type { Idioma } from "@/lib/rutas";
+import "@/app/globals.css";
 
 const display = Cormorant_Garamond({
   variable: "--font-display-face",
@@ -14,20 +13,10 @@ const sans = Inter({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(URL_SITIO),
-  title: "Josep Mira Lozano · Dirección de fotografía y filmmaker",
-  description: "Director de fotografía, filmmaker y editor.",
-  robots: { index: false, follow: false },
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+/** <html> y <body> de la web, en el idioma de cada versión (raíz = español, /en = inglés) */
+export function RaizHtml({ lang, children }: Readonly<{ lang: Idioma; children: React.ReactNode }>) {
   return (
-    <html lang="es">
+    <html lang={lang}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

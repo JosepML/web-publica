@@ -1,4 +1,5 @@
 import { FOTO_CONTACTO } from "../contacto/foto";
+import type { Idioma } from "./cliente";
 import { getAjustes } from "./ajustes";
 import { getArticulos } from "./articulos";
 import { getCanales, getClientes, getOpiniones } from "./confianza";
@@ -13,16 +14,16 @@ import type { DatosWeb, Pagina } from "./tipos";
  * consultas van en paralelo y cada una sale de la caché, así que es barato. Lo usan Inicio y cualquier
  * página hecha de bloques (Sobre mí, Recreaciones, páginas que cree Josep).
  */
-export async function getPaginaConDatos(slug: string): Promise<{ pagina: Pagina; datos: DatosWeb } | null> {
+export async function getPaginaConDatos(slug: string, idioma: Idioma = "es"): Promise<{ pagina: Pagina; datos: DatosWeb } | null> {
   const [pagina, ajustes, servicios, proyectos, articulos, clientes, opiniones, canales, medios] = await Promise.all([
-    getPagina(slug),
-    getAjustes(),
-    getServicios(),
-    getProyectos(),
-    getArticulos(),
+    getPagina(slug, idioma),
+    getAjustes(idioma),
+    getServicios(idioma),
+    getProyectos(idioma),
+    getArticulos(idioma),
     getClientes(),
-    getOpiniones(),
-    getCanales(),
+    getOpiniones(idioma),
+    getCanales(idioma),
     getMedios(),
   ]);
   if (!pagina) return null;
