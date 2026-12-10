@@ -304,7 +304,7 @@ function Menu({ nombre }: { nombre: string }) {
                     {t("Hablemos")}
                   </Link>
                 </motion.div>
-                <SelectorIdioma className="mt-4 w-fit sm:hidden" />
+                <SelectorIdioma className="mt-4 flex w-fit sm:hidden" />
               </div>
             </motion.div>
           </>
