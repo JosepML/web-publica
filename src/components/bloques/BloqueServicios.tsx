@@ -168,7 +168,7 @@ function Tarjeta({
                 </span>
                 <span
                   data-enlace-directo
-                  aria-label={`Ver servicio ${s.nombre}`}
+                  aria-label={t("Ver servicio {nombre}", { nombre: s.nombre })}
                   className={`flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/35 backdrop-blur-sm transition-all duration-500 ${
                     activoMovil ? "border-[#ffc07a]/60 bg-[#ffc07a]/20 text-[#ffc07a] -rotate-45 scale-110 shadow-[0_0_15px_rgba(255,192,122,0.3)]" : ""
                   }`}
@@ -280,7 +280,7 @@ export function BloqueFilmmaker({ bloque }: { bloque: Bloque }) {
                           <Revelable>
                             <p className="mt-0.5 line-clamp-2 max-w-sm text-[11px] leading-snug text-white/80 [text-wrap:pretty] sm:mt-1.5 sm:line-clamp-none sm:text-[15px]">{f.texto}</p>
                             <span className="mt-1.5 inline-flex items-center gap-1 text-[9.5px] font-semibold uppercase tracking-[0.12em] text-[#ffc07a] sm:mt-3 sm:gap-1.5 sm:text-xs">
-                              {f.href ? `Ver ${f.nombre.toLowerCase()}` : p?.titulo}
+                              {f.href ? t("Ver {nombre}", { nombre: f.nombre.toLowerCase() }) : p?.titulo}
                               <Icono nombre="flecha" className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
                             </span>
                           </Revelable>

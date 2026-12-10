@@ -108,7 +108,7 @@ function Bloque({ nodo, medios }: { nodo: Nodo; medios: Record<string, Medio> })
         <div className="-mx-2 mt-10 aspect-video overflow-hidden rounded-[28px] bg-black sm:-mx-16">
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`}
-            title={cadena(nodo.attrs?.titulo) || "Vídeo"}
+            title={cadena(nodo.attrs?.titulo) || "Video"}
             allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
             loading="lazy"

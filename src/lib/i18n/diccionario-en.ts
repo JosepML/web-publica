@@ -166,4 +166,6 @@ export const EN: Record<string, string> = {
   "Decisiones clave": "Key decisions",
   "El reto": "The challenge",
   "Resultado": "Result",
+  "Ver {nombre}": "See {nombre}",
+  "Ver servicio {nombre}": "See the {nombre} service",
 };

@@ -275,6 +275,7 @@ function Faceta({ indice: i, datos, reserva }: { indice: number; datos: Record<s
  * cliente o si lo propone Josep), en dos tarjetas de cristal.
  */
 function Valor({ bloque }: { bloque: Bloque }) {
+  const t = useT();
   const reserva = useFotosJuno();
   const foto = useFoto(bloque.datos.imagen, reserva[6]);
   const opciones = lista(bloque.datos.opciones).map((x) => objeto(x));
@@ -290,7 +291,7 @@ function Valor({ bloque }: { bloque: Bloque }) {
             {foto && <motion.img src={img(foto.url, 1920)} alt={foto.alt} style={{ scale: reducir ? 1 : escala, ...enfoque(foto) }} className="absolute inset-0 h-full w-full object-cover [will-change:transform]" />}
             <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" />
             <span className="absolute bottom-5 left-5 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/35 px-3.5 py-1.5 text-xs text-white backdrop-blur-md sm:bottom-7 sm:left-7">
-              <span className="font-medium text-white/65">con</span>
+              <span className="font-medium text-white/65">{t("con")}</span>
               <MarcaJuno className="tracking-[0.14em]" />
             </span>
             <CambiarImagen campo="imagen" />

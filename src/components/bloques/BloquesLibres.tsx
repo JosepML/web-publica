@@ -88,7 +88,7 @@ export function BloqueVideo({ bloque }: { bloque: Bloque }) {
                 allow="encrypted-media; fullscreen; picture-in-picture"
                 allowFullScreen
                 loading="lazy"
-                title={bloque.datos.titulo || "Vídeo"}
+                title={bloque.datos.titulo || "Video"}
               />
             )}
           </div>
