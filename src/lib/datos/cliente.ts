@@ -23,6 +23,13 @@ export const REVALIDAR = 60;
 // no dependa de quién lea (y para que el archivo de prueba se comporte igual)
 const CON_ESTADO = new Set<NombreTabla>(["servicios", "proyectos", "articulos", "paginas", "clientes", "opiniones", "canales"]);
 
+// Tablas con una fila por idioma (columna `idioma`, enlazadas por `grupo`). La web lee cada idioma por separado,
+// para que una traducción nunca se mezcle con el original ni salga duplicada.
+const CON_IDIOMA = new Set<NombreTabla>(["servicios", "proyectos", "articulos", "paginas", "opiniones", "canales", "tipos_proyecto", "categorias_articulo"]);
+
+export type Idioma = "es" | "en";
+export const IDIOMA_PREDETERMINADO: Idioma = "es";
+
 let supabase: ReturnType<typeof createClient<Database>> | null = null;
 
 function cliente() {
@@ -32,22 +39,24 @@ function cliente() {
   return supabase;
 }
 
-async function leer<T extends NombreTabla>(tabla: T): Promise<Fila<T>[]> {
+async function leer<T extends NombreTabla>(tabla: T, idioma: Idioma): Promise<Fila<T>[]> {
   const prueba = process.env.JM_DATOS_PRUEBA;
   if (prueba) {
     const todo = JSON.parse(await readFile(prueba, "utf8")) as Record<string, Record<string, unknown>[]>;
     const lista = todo[tabla] ?? [];
-    return (CON_ESTADO.has(tabla) ? lista.filter((f) => f.estado === "publicado") : lista) as Fila<T>[];
+    const delIdioma = CON_IDIOMA.has(tabla) ? lista.filter((f) => (f.idioma ?? "es") === idioma) : lista;
+    return (CON_ESTADO.has(tabla) ? delIdioma.filter((f) => f.estado === "publicado") : delIdioma) as Fila<T>[];
   }
-  const consulta = cliente().from(tabla).select("*");
+  let consulta = cliente().from(tabla).select("*");
+  if (CON_IDIOMA.has(tabla)) consulta = consulta.eq("idioma" as never, idioma as never);
   const { data, error } = await (CON_ESTADO.has(tabla) ? consulta.eq("estado" as never, "publicado" as never) : consulta);
   if (error) throw new Error(`No se pudo leer «${tabla}» de la base de datos: ${error.message}`);
   return (data ?? []) as unknown as Fila<T>[];
 }
 
 /** Todas las filas visibles para el público de una tabla. */
-export async function filas<T extends NombreTabla>(tabla: T): Promise<Fila<T>[]> {
-  return leer(tabla);
+export async function filas<T extends NombreTabla>(tabla: T, idioma: Idioma = IDIOMA_PREDETERMINADO): Promise<Fila<T>[]> {
+  return leer(tabla, idioma);
 }
 
 /** En la web pública estática no hay vista previa con sesión. */
