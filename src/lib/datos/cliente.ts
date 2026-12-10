@@ -60,6 +60,10 @@ async function filasLocales(tabla: NombreTabla): Promise<Cruda[]> {
   return traducciones[tabla] ?? [];
 }
 
+/** Clave natural de una fila: con ella casan las filas del archivo local (sin `grupo`) con su original en español */
+const CLAVE_NATURAL: Partial<Record<NombreTabla, string>> = { opiniones: "autor", canales: "nombre" };
+const claveDe = (tabla: NombreTabla, f: Cruda) => f[CLAVE_NATURAL[tabla] ?? "slug"];
+
 const publicada = (tabla: NombreTabla, f: Cruda) => !CON_ESTADO.has(tabla) || f.estado === "publicado" || f.estado === undefined;
 
 let supabase: ReturnType<typeof createClient<Database>> | null = null;
@@ -96,10 +100,15 @@ async function leer<T extends NombreTabla>(tabla: T, idioma: Idioma): Promise<Fi
   const en = [...(await leerCruda(tabla, idioma)), ...(await filasLocales(tabla)).filter((f) => publicada(tabla, f))];
   const campos = TRADUCIBLES[tabla] ?? [];
   return es.map((fila) => {
-    const t = en.find((x) => x.grupo === fila.grupo);
+    const t = en.find((x) => (fila.grupo != null && x.grupo === fila.grupo) || (x._clave != null && x._clave === claveDe(tabla, fila)));
     if (!t) return fila;
     const fusion: Cruda = { ...fila, id_idioma: t.id };
     for (const c of campos) if (!vacio(t[c])) fusion[c] = t[c];
+    // Títulos de los vídeos, por posición: así no hace falta repetir ids ni direcciones en la traducción
+    const titulos = t._videos_titulos;
+    if (Array.isArray(titulos) && Array.isArray(fila.videos) && vacio(t.videos)) {
+      fusion.videos = (fila.videos as Cruda[]).map((v, i) => (typeof titulos[i] === "string" && titulos[i] ? { ...v, titulo: titulos[i] } : v));
+    }
     return fusion;
   }) as unknown as Fila<T>[];
 }
