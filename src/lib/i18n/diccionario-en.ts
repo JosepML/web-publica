@@ -161,4 +161,9 @@ export const EN: Record<string, string> = {
   "Con quién trabajo": "Who I work with",
   "Lo que aporto": "What I bring",
   "Josep Mira y JUNO Media": "Josep Mira and JUNO Media",
+  "Fotogramas": "Stills",
+  "El proyecto": "The project",
+  "Decisiones clave": "Key decisions",
+  "El reto": "The challenge",
+  "Resultado": "Result",
 };

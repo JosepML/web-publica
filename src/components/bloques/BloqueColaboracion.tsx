@@ -75,6 +75,7 @@ function MarcaJuno({ className = "" }: { className?: string }) {
  * funden despacio en el centro.
  */
 function Apertura({ bloque }: { bloque: Bloque }) {
+  const t = useT();
   const RUTAS = useRutas();
   const { antetitulo, titulo = "", texto: entrada } = bloque.datos;
   const editando = useEditando();
