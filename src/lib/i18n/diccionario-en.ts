@@ -158,4 +158,7 @@ export const EN: Record<string, string> = {
   "¿Qué tienes en mente?": "What do you have in mind?",
   "¿Tienes una historia que contar?": "Got a story to tell?",
   "Última actualización": "Last updated",
+  "Con quién trabajo": "Who I work with",
+  "Lo que aporto": "What I bring",
+  "Josep Mira y JUNO Media": "Josep Mira and JUNO Media",
 };

@@ -106,7 +106,7 @@ function Contenido({ servicio: s, datos, llamada, especialidades }: { servicio: 
         <div className="mx-auto grid max-w-7xl gap-3 lg:grid-cols-[1.3fr_1fr]">
           <Revelar>
             <div data-foco className="cristal h-full rounded-[36px] p-8 sm:p-10">
-              <h2 className="text-2xl font-bold tracking-[-0.03em]">Lo que aporto</h2>
+              <h2 className="text-2xl font-bold tracking-[-0.03em]">{t("Lo que aporto")}</h2>
               <ul className="mt-6 flex flex-col gap-4">
                 {s.aporto.map((a) => (
                   <li key={a} className="flex gap-3 text-[17px] leading-snug">
@@ -119,7 +119,7 @@ function Contenido({ servicio: s, datos, llamada, especialidades }: { servicio: 
           </Revelar>
           <Revelar retraso={0.1}>
             <div data-foco className="cristal flex h-full flex-col rounded-[36px] p-8 sm:p-10">
-              <h2 className="text-2xl font-bold tracking-[-0.03em]">Con quién trabajo</h2>
+              <h2 className="text-2xl font-bold tracking-[-0.03em]">{t("Con quién trabajo")}</h2>
               <p className="mt-5 text-[17px] leading-relaxed text-[var(--jm-suave)] [text-wrap:pretty]">{s.conQuien}</p>
               <div className="mt-auto flex flex-wrap gap-2 pt-8">
                 {s.paraQuien.map((q) => (

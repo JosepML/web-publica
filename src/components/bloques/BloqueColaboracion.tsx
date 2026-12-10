@@ -120,7 +120,7 @@ function Apertura({ bloque }: { bloque: Bloque }) {
       </div>
 
       <div className="relative mx-auto max-w-5xl text-center">
-        <p className="flex flex-col items-center gap-3 text-xl sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-5 sm:text-2xl" aria-label="Josep Mira y JUNO Media">
+        <p className="flex flex-col items-center gap-3 text-xl sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-5 sm:text-2xl" aria-label={t("Josep Mira y JUNO Media")}>
           <motion.span className="text-center sm:text-right font-extrabold tracking-[-0.03em]" initial={desde(-28)} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1.2, ease: CURVA, delay: 0.15 }}>
             Josep Mira
           </motion.span>
