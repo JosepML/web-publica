@@ -55,7 +55,7 @@ export const EN: Record<string, string> = {
   "Galería": "Gallery",
   "Gracias por *escribirme*": "Thanks for *writing*",
   "Hablemos": "Let's talk",
-  "Hablemos de tu *proyecto*": "Let's talk about your *project*",
+  "Hablemos de tu *proyecto*": "Tell me your *idea*",
   "Hablemos de tu proyecto": "Tell me your idea",
   "Idioma": "Language",
   "Información legal": "Legal information",
