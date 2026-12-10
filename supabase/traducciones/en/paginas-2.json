@@ -274,8 +274,8 @@
  },
  {
   "slug": "filmmaker-spots-y-corporativo",
-  "titulo": "Commercials and corporate film",
-  "seo_titulo": "Commercials and corporate film · Josep Mira Lozano",
+  "titulo": "Ads and corporate video",
+  "seo_titulo": "Ads and corporate video · Josep Mira Lozano",
   "seo_descripcion": "Commercials and company films that tell a story. I take the project from idea to edit or join your production company's crew.",
   "bloques": [
    {
@@ -284,7 +284,7 @@
     "datos": {
      "texto": "A commercial or a company film works when it tells a story, not when it shows a catalogue. I look for what's really behind the brand and turn it into something people want to watch to the end.\n\nI can take on the whole project, from idea to edit, or join your production company's crew.",
      "titulo": "Telling something with *soul*",
-     "antetitulo": "Commercials and corporate film"
+     "antetitulo": "Ads and corporate video"
     }
    },
    {
@@ -317,7 +317,7 @@
     "orden": 2,
     "tipo": "trabajos",
     "datos": {
-     "titulo": "*Commercials and corporate films*",
+     "titulo": "*Ads and corporate videos*",
      "antetitulo": "Projects"
     }
    },
@@ -419,7 +419,7 @@
     "tipo": "colaboracion",
     "datos": {
      "texto": "JUNO Media is an audiovisual and film production company I share a good part of my projects with. We work side by side, with the same standards and the same care on every job.",
-     "titulo": "A filmmaker and a production company, *in synergy*"
+     "titulo": "A filmmaker and a studio, *in synergy*"
     }
    },
    {
@@ -438,7 +438,7 @@
       },
       {
        "titulo": "Personal",
-       "texto": "Behind it all there's trust and many hours of shooting together. JUNO Media cares about closeness with every client, and that same closeness is what there is between us."
+       "texto": "Behind it are trust and many hours shooting together. JUNO Media stays close to every client, and that same closeness is what we share."
       }
      ],
      "antetitulo": "The relationship"
@@ -488,8 +488,8 @@
     "tipo": "llamada",
     "datos": {
      "nota": "I reply personally, usually within 24 hours.",
-     "texto": "Tell me what you have in mind. We'll work it out together and, if it calls for it, we'll do it with JUNO Media.",
-     "titulo": "Shall we talk about your *project*?",
+     "texto": "Tell me what you have in mind. We'll shape it together and, if needed, bring in JUNO Media.",
+     "titulo": "Tell me about your *project*",
      "opciones": [
       "Music video",
       "Short film",

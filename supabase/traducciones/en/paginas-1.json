@@ -11,14 +11,14 @@
         "papeles": ["a cinematographer", "a filmmaker", "an editor"],
         "antetitulo": "Cinematographer · Filmmaker · Editor" } },
       { "orden": 1, "tipo": "servicios", "datos": {
-        "texto": "Three ways to work together. Pick one and we'll go through it calmly.",
+        "texto": "Three ways to work together. Pick one and we'll talk it over.",
         "titulo": "How can I help?",
         "antetitulo": "What I do" } },
       { "orden": 2, "tipo": "filmmaker", "datos": {
-        "texto": "For production companies, businesses or private clients: from corporate film to wedding, every job with the same cinematic eye.",
+        "texto": "For production companies, brands or individuals: from corporate video to weddings, every job with a film eye.",
         "enlace": { "texto": "How I work as a filmmaker" },
         "piezas": [
-          { "nombre": "Commercials and corporate film", "texto": "For brands and companies that want to tell something with soul, not just show a product." },
+          { "nombre": "Ads and corporate video", "texto": "For brands and companies that want to tell something with soul, not just show a product." },
           { "nombre": "Music videos", "texto": "The song rules: an image that breathes to the rhythm of the music." },
           { "nombre": "Concerts and aftermovies", "texto": "I edit like a musician, so the image dances to the beat of the live show." },
           { "nombre": "Sports events", "texto": "Effort, technique and tension, with the viewer on the edge of their seat." },
@@ -32,7 +32,7 @@
         "antetitulo": "Selected work" } },
       { "orden": 4, "tipo": "sobre-mi", "datos": {
         "cita": "The camera becomes an extension of my eye.",
-        "texto": "I started with music and acting, and in video I found a way to bring it all together. Since then I've shot short films, music videos, commercials, concerts and weddings, and for more than nine years I've been on YouTube recreating iconic film shots on a shoestring. I like working as a team, solving problems on set and making people forget there's a camera.",
+        "texto": "I started with music and acting, and video is where it all came together. Since then I've shot shorts, music videos, ads, concerts and weddings, and for over nine years I've recreated iconic film shots on YouTube on a shoestring. I love teamwork, solving problems on set and making people forget the camera.",
         "enlace": { "texto": "Get to know me" },
         "titulo": "Hi, I'm Josep",
         "papeles": ["Cinematographer", "Filmmaker", "Editor", "Camera operator", "Gaffer", "Video director"],
@@ -41,14 +41,14 @@
       { "orden": 5, "tipo": "cifras", "datos": {
         "cifras": [
           { "texto": "telling stories: first on YouTube, then on set", "unidad": "years" },
-          { "texto": "for the EP Oscuridad, by Adrián Muñoz", "unidad": "views" }
+          { "texto": "Adrián Muñoz's EP Oscuridad", "unidad": "views" }
         ],
         "titulo": "More than nine years behind the camera",
         "antetitulo": "In numbers" } },
       { "orden": 6, "tipo": "proceso", "datos": {
         "pasos": [
           { "titulo": "I listen", "texto": "You tell me the story, the tone and what you want the viewer to feel. No rush and no endless forms." },
-          { "titulo": "I imagine", "texto": "I propose a look: references, light, framing, rhythm. We go through it together before shooting anything." },
+          { "titulo": "I imagine", "texto": "I propose a look: references, light, framing, rhythm. We review it together before we shoot." },
           { "titulo": "I shoot", "texto": "I take care of the image so you can focus on what you do. Discreet when it's called for, ambitious when it can be." },
           { "titulo": "I see it through", "texto": "Editing, colour and sound with the same care as the shoot, until the result is the one we dreamed of." }
         ],
@@ -101,12 +101,12 @@
         "etiqueta": "+9 years · Alicante",
         "antetitulo": "About me" } },
       { "orden": 1, "tipo": "texto", "datos": {
-        "texto": "For more than nine years my aim has been the same: to connect with people through stories.\n\nI started with music and acting, but it was in video, and later in film, that I found a way to bring together everything I love. I studied the higher vocational diploma in audiovisual direction at IES Veles e Vents, where I shot *El Viajero*, a science-fiction short made with four people and almost no budget. In 2024, my short *Y el año que viene, ¿qué?* made the podium at Cupra's ESCAC Dreammakers Contest, with J. A. Bayona on the jury.\n\nAt the same time, I've spent more than nine years sharing my passion on YouTube. I started on a channel called “Del Fan, Para el Fan” and today, on my own channel, I recreate iconic film shots with very little: *Nosferatu*, *The Godfather* or *The Empire Strikes Back*. It's my way of showing that cinema is ingenuity before money, and of learning a little more with every shot.",
+        "texto": "For more than nine years my aim has been the same: to connect with people through stories.\n\nI started with music and acting, but it was in video, and later in film, that I found a way to bring together everything I love. I studied the higher vocational diploma in audiovisual direction at IES Veles e Vents, where I shot *El Viajero*, a science-fiction short made with four people and almost no budget. In 2024, my short *Y el año que viene, ¿qué?* made the podium at Cupra's ESCAC Dreammakers Contest, with J. A. Bayona on the jury.\n\nAlongside that, I've spent over nine years sharing my passion on YouTube. I started on a channel called “Del Fan, Para el Fan”, and today, on my own, I recreate iconic film shots with very little: *Nosferatu*, *The Godfather*, *The Empire Strikes Back*. It's my way of proving that film is ingenuity before money, and of learning a bit more with every shot.",
         "titulo": "Connecting with people through *stories*",
         "antetitulo": "My story" } },
       { "orden": 2, "tipo": "proceso", "datos": {
         "pasos": [
-          { "titulo": "The story rules", "texto": "Before I think about cameras or lights, I want to understand what you want to tell and to whom." },
+          { "titulo": "The story rules", "texto": "Before cameras or lights, I want to know what you want to tell, and to whom." },
           { "titulo": "Rhythm is in me", "texto": "I come from music and it shows in the edit: the image dances with the music." },
           { "titulo": "I find a way", "texto": "If the budget is short, ingenuity makes up for it. A heater grille can be Vito Corleone's window." },
           { "titulo": "Team", "texto": "Every project is a collaboration. I like to add to it and to make everyone on set feel part of it." }
@@ -116,7 +116,7 @@
       { "orden": 3, "tipo": "cifras", "datos": {
         "cifras": [
           { "texto": "telling stories: first on YouTube, then on set", "unidad": "years" },
-          { "texto": "for the EP Oscuridad, by Adrián Muñoz", "unidad": "views" }
+          { "texto": "Adrián Muñoz's EP Oscuridad", "unidad": "views" }
         ],
         "titulo": "What these *stories* have achieved",
         "antetitulo": "Recognition" } },
@@ -127,7 +127,7 @@
       { "orden": 5, "tipo": "llamada", "datos": {
         "nota": "I reply personally, usually within 24 hours.",
         "texto": "If your next project needs a point of view that connects with people, I'd love to hear from you.",
-        "titulo": "Shall we talk about your next *project*?",
+        "titulo": "What's your next *project*?",
         "opciones": ["Music video", "Short film", "Commercial", "Event", "Wedding", "Social media"] } }
     ]
   },

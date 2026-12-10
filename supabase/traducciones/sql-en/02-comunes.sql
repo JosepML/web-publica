@@ -94,7 +94,7 @@ where p.idioma = 'es' and p.slug = 'detras-de-camaras'
 on conflict do nothing;
 
 insert into public.canales
-select (jsonb_populate_record(null::public.canales, to_jsonb(p) || jsonb_build_object('id', 'f903c1a0-4163-4766-8718-c4c9bf4acaa3', 'idioma', 'en', 'id_antiguo', null, 'estado', 'publicado') || $j${"nombre":"Del Fan, Para el Fan","texto":"Where I started sharing my passion for cinema, long before I made a living shooting.","cifra":"13,000 subscribers"}$j$::jsonb)).*
+select (jsonb_populate_record(null::public.canales, to_jsonb(p) || jsonb_build_object('id', 'f903c1a0-4163-4766-8718-c4c9bf4acaa3', 'idioma', 'en', 'id_antiguo', null, 'estado', 'publicado') || $j${"nombre":"Del Fan, Para el Fan","texto":"Where I started sharing my love of film, long before shooting for a living.","cifra":"13,000 subscribers"}$j$::jsonb)).*
 from public.canales p
 where p.idioma = 'es' and p.nombre = 'Del Fan, Para el Fan'
 on conflict do nothing;

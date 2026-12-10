@@ -12,12 +12,12 @@
     "videos_titulos": ["Reels for the Consell Valencià de la Joventut", "Laundromat for Grupo LON", "El Langui with Grupo LON", "Shimano Super Cup Massi", "Advertising for Disney", "Reels for YouTubers", "Cinematic reels"]
   },
   "recreacion-nosferatu": {
-    "titulo": "Recreating a 'Nosferatu' shot for €100",
+    "titulo": "Recreating 'Nosferatu' for €100",
     "papel": "Direction, general coordination, cinematography and editing",
     "tarjeta": "A scene from *Nosferatu* recreated with cardboard, a wooden ramp and a leaf blower.",
-    "historia": "On my channel I recreate film shots with very few resources. We made this one with Comboi Films: the vampire's shadow in the window and the heroine who levitates.",
+    "historia": "On my channel I recreate film shots on very little. We made this one with Comboi Films: the vampire's shadow at the window and the levitating heroine.",
     "como_lo_hicimos": "- **The shadow.** A cardboard-and-tape silhouette, scaled to the window and projected with a spotlight.\n- **The levitation.** A wooden ramp, hidden by the angle and the light.\n- **General light.** Aputure 300D with a softbox.",
-    "el_reto": "The curtain had to move in the wind, and that night there was none. Threads and cardboard didn't work; a leaf blower gave us a wind we could control, and fine threads moved the silhouette in time.",
+    "el_reto": "The curtain had to move in the wind, and that night there was none. Threads and cardboard failed; a leaf blower gave us wind on demand, and fine threads moved the silhouette in time.",
     "el_resultado": "- A shot almost identical to the original for about €100 of materials.",
     "titulos_seccion": {"el_reto": "The challenge", "historia": "The project", "el_resultado": "Result", "como_lo_hicimos": "Key decisions"}
   },
@@ -34,8 +34,8 @@
     "titulo": "Recreating 'The Godfather'",
     "papel": "Direction, cinematography, set design and post-production",
     "tarjeta": "Vito Corleone's office, with a heater grille as the window.",
-    "historia": "I wanted to study how Gordon Willis lights a scene, so I recreated his best-known shot. I built the set from scratch in a basement.",
-    "como_lo_hicimos": "- **The window.** A butane heater grille, black tape, baking paper as a diffuser and an LED behind it.\n- **Eyes in shadow.** Aputure 300d II with an overhead softbox and a negative fill on the floor.\n- **Temperature.** Camera set warm, with the background balanced using cool gels.\n- **Colour I can't see.** I'm colour-blind: I matched skin tones and shadows in DaVinci Resolve against the original frame.",
+    "historia": "I recreated Gordon Willis's best-known shot to study his lighting. I built the set from scratch in a basement.",
+    "como_lo_hicimos": "- **The window.** A butane heater grille, black tape, baking paper as a diffuser and an LED behind it.\n- **Eyes in shadow.** Aputure 300d II with an overhead softbox and a negative fill on the floor.\n- **Temperature.** Camera warm, background balanced with cool gels.\n- **Colour unseen.** I'm colour-blind: I matched skin and shadows to the original frame in DaVinci Resolve.",
     "el_reto": "Recreating the light of a window that didn't exist, and a colour I don't see the way others do.",
     "titulos_seccion": {"el_reto": "The challenge", "historia": "The project", "el_resultado": "Result", "como_lo_hicimos": "Key decisions"}
   },
