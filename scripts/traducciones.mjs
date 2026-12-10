@@ -93,7 +93,9 @@ function sqlPagina(f) {
   const id = idEn("paginas", f);
   for (const b of f.bloques ?? []) {
     s += `insert into public.bloques (id, pagina_id, orden, tipo, datos, visible)
-select ${q(uuid(`en:bloque:${f.slug}:${b.orden}:${b.tipo}`))}, ${q(id)}, ${b.orden}, ${q(b.tipo)}, ${json(b.datos)}, true
+select ${q(uuid(`en:bloque:${f.slug}:${b.orden}:${b.tipo}`))}, ${q(id)}, ${b.orden}, ${q(b.tipo)},
+  ${json(b.datos)} || jsonb_build_object('_es', (select e.id from public.bloques e join public.paginas pe on pe.id = e.pagina_id
+    where pe.idioma = 'es' and pe.slug = ${q(f.slug)} and e.orden = ${b.orden} and e.tipo = ${q(b.tipo)})), true
 where exists (select 1 from public.paginas where id = ${q(id)})
 on conflict (id) do nothing;
 `;

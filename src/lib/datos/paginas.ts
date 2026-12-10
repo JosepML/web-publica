@@ -22,7 +22,10 @@ export async function getPagina(slug: string, idioma: Idioma = "es"): Promise<Pa
       .filter((b) => b.pagina_id === p.id && b.visible)
       .sort((a, b) => a.orden - b.orden)
       .map((b) => {
-        const en = traducidos.find((x) => x.orden === b.orden && x.tipo === b.tipo);
+        // Las secciones guardadas desde el panel dicen a cuál traducen (`_es`); las demás van por su sitio
+        const en =
+          traducidos.find((x) => (x.datos as { _es?: string } | null)?._es === b.id) ??
+          traducidos.find((x) => !(x.datos as { _es?: string } | null)?._es && x.orden === b.orden && x.tipo === b.tipo);
         return { id: b.id, tipo: b.tipo, datos: localizarEnlaces(fusionarTextos(b.datos ?? {}, en?.datos), idioma) as DatosBloque };
       }),
   };
