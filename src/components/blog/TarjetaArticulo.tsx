@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { fechaCorta } from "@/lib/datos/seleccion";
 import type { Articulo } from "@/lib/datos/tipos";
