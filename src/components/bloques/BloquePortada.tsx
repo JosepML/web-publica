@@ -103,7 +103,7 @@ export function BloquePortada({ bloque }: { bloque: Bloque }) {
                 </Editable>
               </motion.p>
             )}
-            <h1 className="mt-2 max-w-6xl text-[clamp(2.4rem,8.5vw,9rem)] font-extrabold leading-[0.95] tracking-[-0.05em] sm:mt-3">
+            <h1 className="mt-2 max-w-6xl text-[clamp(2.4rem,8.5vw,9rem)] font-extrabold leading-[0.95] tracking-[-0.05em] [text-wrap:balance] sm:mt-3">
               <Editable campo="titulo" valor={titulo} vacio="Tu nombre">
               {palabras.map((p, i) => {
                 const ultima = i === palabras.length - 1;
