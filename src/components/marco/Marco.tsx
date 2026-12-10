@@ -215,12 +215,9 @@ function Menu({ nombre }: { nombre: string }) {
                 {e.nombre}
               </Link>
             ))}
-            {/* En ordenador el idioma forma parte del menú, separado por una línea fina */}
-            <span aria-hidden className="mx-3 h-4 w-px bg-[var(--jm-texto)]/20" />
-            <SelectorIdioma className="flex pr-2" />
           </div>
           <div className="flex items-center gap-1.5">
-            <SelectorIdioma className="mr-3 hidden sm:flex md:hidden" />
+            <SelectorIdioma className="mr-4 hidden sm:flex" />
             <Link href={HABLEMOS} className="boton boton-acento hidden px-5 py-2 text-[13px] sm:inline-flex">
               {t("Hablemos")}
             </Link>
