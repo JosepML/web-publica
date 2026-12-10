@@ -9,7 +9,7 @@ import { enfoque } from "../comun/imagen";
 import { VideoFondo } from "../comun/VideoFondo";
 import { Icono } from "../Iconos";
 import { Editable, useEditando } from "../edicion/contexto";
-import { useRutas, useT } from "../idioma/ProveedorIdioma";
+import { useIdioma, useRutas, useT } from "../idioma/ProveedorIdioma";
 import { useDatos, useMedio } from "../marco/DatosWeb";
 import { CURVA, Disponible, ModalVideo } from "../piezas";
 import { objeto, texto, textos } from "@/lib/datos/util";
@@ -26,6 +26,8 @@ export function BloquePortada({ bloque }: { bloque: Bloque }) {
   const { ajustes } = useDatos();
   const t = useT();
   const RUTAS = useRutas();
+  // En inglés el titular se reparte en líneas equilibradas; en español se queda como siempre
+  const equilibrar = useIdioma() === "en" ? "[text-wrap:balance]" : "";
   const video = objeto(bloque.datos.video);
   const youtubeId = texto(video.youtubeId) || null;
   const poster = useMedio(video.poster);
@@ -103,7 +105,7 @@ export function BloquePortada({ bloque }: { bloque: Bloque }) {
                 </Editable>
               </motion.p>
             )}
-            <h1 className="mt-2 max-w-6xl text-[clamp(2.4rem,8.5vw,9rem)] font-extrabold leading-[0.95] tracking-[-0.05em] [text-wrap:balance] sm:mt-3">
+            <h1 className={`mt-2 max-w-6xl text-[clamp(2.4rem,8.5vw,9rem)] font-extrabold leading-[0.95] tracking-[-0.05em] ${equilibrar} sm:mt-3`}>
               <Editable campo="titulo" valor={titulo} vacio="Tu nombre">
               {palabras.map((p, i) => {
                 const ultima = i === palabras.length - 1;

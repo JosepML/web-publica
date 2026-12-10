@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   basePath: basePath || undefined,
   assetPrefix: basePath ? `${basePath}/` : undefined,
+  // 404 propio con <html lang="es">: hay dos layouts raíz (español e inglés)
+  experimental: { globalNotFound: true },
   images: {
     unoptimized: true,
   },
