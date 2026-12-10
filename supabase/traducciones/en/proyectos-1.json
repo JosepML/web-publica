@@ -1,0 +1,118 @@
+{
+  "y-el-ano-que-viene-que": {
+    "titulo": "And Next Year, What?",
+    "papel": "Screenplay, direction, cinematography and editing",
+    "tarjeta": "Cupra's ESCAC Dreammakers Contest asked for a short film built around three mandatory words: *Eye*, *Cinema* and *Barcelona*.",
+    "historia": "I tied them together in the only way that felt honest to me: by telling my own relationship with cinema. It's an autobiographical story told in voice-over, and I stepped in front of the camera too. Adrià Mira Lozano and Lara Ruiz Martín helped me make it.",
+    "como_lo_hicimos": "- **The voice first.** I wrote the narration before anything else, with *Amélie* as a reference: warm and close.\n- **Contrasting rhythms.** A fast-cut edit against a calm voice. That's where the energy comes from.",
+    "el_reto": "The real deadline was about 15 days to come up with the idea, shoot, edit and deliver. I solved it by keeping only what served the story.",
+    "el_resultado": "- Podium at the ESCAC Dreammakers Contest 2024.\n- Access to ESCAC scholarships.",
+    "frase": "A contest asked me for three words. I answered with *my story*.",
+    "titulos_seccion": {"el_reto": "The challenge", "historia": "The project", "el_resultado": "Result", "como_lo_hicimos": "Key decisions"},
+    "premios": [{"anio": 2024, "tipo": "podio", "nombre": "Finalist", "festival": "ESCAC Dreammakers Contest 2024"}],
+    "seo_titulo": "And Next Year, What?: the finalist short film at the ESCAC Dreammakers Contest 2024"
+  },
+  "100-baladas-arkano": {
+    "titulo": "100 Baladas, Arkano",
+    "papel": "Direction, camera and editing",
+    "tarjeta": "A love song by Arkano, written with his partner and released on a 14th of February.",
+    "historia": "The starting idea came from Álex Gómez: a couple who grow closer as the song goes on. My job was to turn it into a music video that could actually be shot and had rhythm, with production by Noelia Fluxà and Julie-Estel Soard.",
+    "como_lo_hicimos": "- **Distance as the thread.** Shot by shot, Arkano and his partner move closer until the end of the song.\n- **Cut to the song.** The cuts follow the changes in the track, not a fixed rhythm.",
+    "el_reto": "Directing someone else's idea without losing what made it special. I fitted it to the length and pulse of a music video without touching its core: the coming together.",
+    "el_resultado": "- Over 17,000 views on YouTube.",
+    "frase": "The whole music video fits in a single gesture: *drawing closer*.",
+    "titulos_seccion": {"el_reto": "The challenge", "historia": "The project", "el_resultado": "Result", "como_lo_hicimos": "Key decisions"},
+    "videos_titulos": ["Music video"]
+  },
+  "el-cirujano": {
+    "titulo": "The Surgeon",
+    "papel": "Cinematography",
+    "tarjeta": "An inspector hunts a killer who turns his victims into works of art, and the clues point to her partner.",
+    "historia": "A psychological thriller. I proposed setting naturalism aside and using light and colour to say what the script doesn't say out loud: how the killer thinks.",
+    "como_lo_hicimos": "- **Impossible light.** At the crime scenes the light has no real source: it's the way he sees the world.\n- **Hellish red.** An intense red in the darkest scenes, as a warning of danger.\n- **Cold investigation.** An analytical light for the police side, marking the characters' double lives.",
+    "el_reto": "Making the almost supernatural side of the crimes and the realism of the investigation coexist without dropping the tension. I separated them through light and colour.",
+    "el_resultado": "- Best Cinematography at the On Duty International Film Festival.",
+    "frase": "I lit the crimes the way *the killer* would see them.",
+    "titulos_seccion": {"el_reto": "The challenge", "historia": "The project", "el_resultado": "Result", "como_lo_hicimos": "Key decisions"},
+    "premios": [{"tipo": "ganado", "nombre": "Best Cinematography", "festival": "On Duty International Film Festival"}]
+  },
+  "no-se-esta-tan-mal-lovva": {
+    "titulo": "No se está tan mal, Lovva",
+    "papel": "Cinematography and editing",
+    "tarjeta": "A song about accepting yourself, and an image designed as a refuge.",
+    "historia": "Ángela Manzano wanted a visual bubble where Lovva could be vulnerable without losing strength. To shoot it, we built seven sets.",
+    "como_lo_hicimos": "- **Pointed light, not flat.** Backlights, soft flares and points of light wrapping around the artist.\n- **Glass and water.** Reflections and refractions that give each shot texture.\n- **One lighting scheme per set.** Each of the seven sets has its own light.",
+    "el_reto": "Making seven different spaces feel like a single place. In the edit I linked them without breaking the atmosphere or the rhythm.",
+    "frase": "A vulnerable song needed a light *that protected it*.",
+    "titulos_seccion": {"el_reto": "The challenge", "historia": "The project", "el_resultado": "Result", "como_lo_hicimos": "Key decisions"},
+    "videos_titulos": ["Music video"]
+  },
+  "ep-oscuridad-adrian-munoz": {
+    "titulo": "EP Oscuridad, Adrián Muñoz",
+    "papel": "Cinematography and editing of some of the music videos",
+    "tarjeta": "An EP about a couple breaking apart, told through seven visualizers and a trailer.",
+    "historia": "Adrián Muñoz moves through anger, loneliness, the break-up, the scars and resignation. My job was to think through the look of the whole series, not of each video on its own.",
+    "como_lo_hicimos": "- **Split screen.** The artist on one side and the couple on the other, framed and lit so they read together.\n- **From colour to black and white.** Each track loses saturation up to the seventh.\n- **One light per emotion.** A different scheme for each loop, always with careful contrast.",
+    "el_reto": "Seven pieces that get seen one by one on social media. The shift from colour to black and white gives each its own identity and, at the same time, puts them in order.",
+    "el_resultado": "- 1,392,400 views across YouTube, Instagram and Spotify.",
+    "frase": "Seven songs and a colour that fades out into *black and white*.",
+    "titulos_seccion": {"el_reto": "The challenge", "historia": "The project", "el_resultado": "Result", "como_lo_hicimos": "Key decisions"},
+    "premios": [{"tipo": "cifra", "nombre": "1.39M views", "festival": "YouTube and platforms"}]
+  },
+  "kiboko": {
+    "titulo": "Kiboko",
+    "papel": "Editing",
+    "tarjeta": "The Kiboko bar was a refuge of freedom and music in 1980s La Vila Joiosa. This docufiction brings it back.",
+    "historia": "It's told by Ana, a fictional chronicler who is investigating the place today. My job was to bring three materials together into a single story: real interviews, fiction scenes and her voice-over.",
+    "como_lo_hicimos": "- **Order first.** Syncing, sifting and structuring hours of interviews before looking for rhythm.\n- **Testimony and fiction in dialogue.** The interviews answer what Ana is investigating.\n- **Two rhythms.** Vibrant in the 1986 bar, driven by the music; slow and measured in the interviews.",
+    "el_reto": "The sheer volume: hours of footage in three different formats, and a story that couldn't lose its focus or its emotion.",
+    "el_resultado": "- Sold-out premiere at the Teatre Auditori de La Vila Joiosa on 6 June 2026.\n- Festival selections and a nomination for best editing.",
+    "frase": "Real memory and fiction, edited so that *the seams* don't show.",
+    "titulos_seccion": {"el_reto": "The challenge", "historia": "The project", "el_resultado": "Result", "como_lo_hicimos": "Key decisions"},
+    "premios": [{"anio": 2026, "tipo": "nominacion", "nombre": "Nomination for best editing"}]
+  },
+  "el-viajero": {
+    "titulo": "The Traveller",
+    "papel": "Screenplay, direction and cinematography",
+    "tarjeta": "A 1950s watchmaker builds a time machine, and his future self comes back to warn him.",
+    "historia": "I wrote it and we shot it on almost no budget, with a minimal crew: Alba Gisbert, Sebastian Alonso Pérez, Mar Garrido, Lara Ruiz Martín and Andreu Pastor. Original music by David Bellido and Jesús Jiménez.",
+    "como_lo_hicimos": "- **The fifties on no budget.** An old apartment and props borrowed from relatives' homes.\n- **A hand-built machine.** Crank, gears and pipes that really work.\n- **The light bulb as key light.** Low key, lit by the machine itself.\n- **A clock's click.** The music, inspired by Göransson, repeats that motif throughout the short.",
+    "el_reto": "Making a period sci-fi believable with no money and no effects. Everything had to exist in front of the camera.",
+    "el_resultado": "- Over 22,000 views on YouTube.",
+    "frase": "With no money for effects, we built a *real* time machine.",
+    "titulos_seccion": {"el_reto": "The challenge", "historia": "The project", "el_resultado": "Result", "como_lo_hicimos": "Key decisions"}
+  },
+  "expandete-spot-juno-media": {
+    "titulo": "EXPÁNDE(TE)",
+    "papel": "Screenplay, direction and editing",
+    "tarjeta": "A spot that doesn't look like an ad until the very last shot.",
+    "historia": "JUNO Media wanted to tell its motto, “cinema to heal”. I wrote a fable: a little girl with endless ideas helps her blocked neighbour set his own free. I also handled the casting and scouted the locations; the cinematography was by Juanfran Jiménez. It's a showcase piece that was never put on the market.",
+    "como_lo_hicimos": "- **Final twist.** Three acts, and the brand only appears at the end, with its founders playing themselves.\n- **Two houses facing each other.** The girl and the adult look at each other through the window: that gaze holds the story up.\n- **Casting with craft.** Amaia Miranda, an experienced child actress, so we could shoot fast and naturally.",
+    "el_reto": "Finding two homes facing each other with their windows in view. Without that geography, the story didn't exist.",
+    "frase": "An ad that earns your attention *before asking for it*.",
+    "titulos_seccion": {"el_reto": "The challenge", "historia": "The project", "el_resultado": "Result", "como_lo_hicimos": "Key decisions"},
+    "videos_titulos": ["Spot"]
+  },
+  "sin-piedad": {
+    "titulo": "Sin Piedad",
+    "papel": "Cinematography",
+    "tarjeta": "A man worn down by his job decides to kidnap his boss.",
+    "historia": "Ángela Manzano tells it from inside his head, in a dreamlike tone. My job was to translate that state of mind into light and composition. It isn't public yet: it's being prepared for festivals, which is why there are only stills here.",
+    "como_lo_hicimos": "- **The office as limbo.** Even, cold light over white.\n- **Confrontation.** Warm practicals pretending everything is normal, with deep shadows over him.\n- **Mental prison.** Blind shadows and bluish tones, with no walls.\n- **The kidnapping.** Strong backlight, like a theatrical halo.",
+    "el_reto": "We shot almost everything on a white cyclorama. We had to turn a single neutral space into several places, each with its own emotional charge.",
+    "frase": "A prison made *only of light*.",
+    "titulos_seccion": {"el_reto": "The challenge", "historia": "The project", "el_resultado": "Result", "como_lo_hicimos": "Key decisions"}
+  },
+  "eventos-deportivos": {
+    "titulo": "Shimano Super Cup Massi",
+    "papel": "Filmmaker and editing",
+    "tarjeta": "Elite mountain biking filmed trackside for Ocisport. Two editions, broadcast on À Punt.",
+    "historia": "I've covered the 2025 and 2026 editions of the Shimano Super Cup Massi for Ocisport. I work with a single camera and a single lens. Each day produces pieces for social media, and each edition produces pieces for television.",
+    "como_lo_hicimos": "- **Choosing the spot.** A race never repeats. I position myself at the most spectacular points of the course.\n- **Following the riders.** I go along with them during the route and get back to the finish line in time.\n- **Enhanced sound.** Wheels, effort and crowd over a strong musical base.\n- **Same-day delivery.** The social videos were delivered the day they were shot, for the immediacy social media demands.",
+    "el_reto": "The intensity of the competition: following the riders along the whole route and getting to and from the finish line in time, delivering the same day.",
+    "el_resultado": "- Broadcast on À Punt.\n- Published on the competition's social channels.\n- Pieces from Saturday, Sunday and the different races.",
+    "frase": "In a race, every shot happens *only once*.",
+    "titulos_seccion": {"el_reto": "The challenge", "historia": "The project", "el_resultado": "Result", "como_lo_hicimos": "Key decisions"},
+    "videos_titulos": ["Aftermovie", "Summary for À Punt"]
+  }
+}

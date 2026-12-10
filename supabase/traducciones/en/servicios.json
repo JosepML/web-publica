@@ -1,0 +1,110 @@
+[
+  {
+    "slug": "direccion-de-fotografia",
+    "nombre": "Cinematography",
+    "frase": "Light tells half the story.",
+    "resumen": "I decide what the viewer feels: light, framing and colour in the service of your story.",
+    "mirada": [
+      "For me, cinematography isn't about making pretty shots. It's about deciding what the viewer feels. A shadow that keeps a face from being fully seen, a backlight that protects someone, a colour that unsettles you without your knowing why: that's the craft.",
+      "Before I switch on a single light, I sit down with the director to understand the story. In El Cirujano we took red all the way down to hell to get inside the killer's head. In No se está tan mal it was the opposite: a soft light, almost a bubble, so the artist could open up. Every story asks for a different language, and finding it is what I enjoy most."
+    ],
+    "titulo_mirada": "I decide what the viewer feels",
+    "aporto": [
+      "My own visual proposal, with references, palette and a treatment of light",
+      "A camera and lighting breakdown, sequence by sequence",
+      "The choice of camera, lenses and kit according to what the story needs",
+      "Leading the camera and electrics crew on set",
+      "Following the colour through to the end, so the look arrives intact"
+    ],
+    "para_quien": ["Short films", "Music videos", "Commercials"],
+    "con_quien": "Short film directors, artists preparing a music video, and brands that want their commercial to feel like cinema.",
+    "pasos": [
+      { "titulo": "I listen", "texto": "You tell me the story, the tone and what you want the audience to feel." },
+      { "titulo": "I imagine", "texto": "I propose a look: references, light, framing." },
+      { "titulo": "I shoot", "texto": "I take care of the image so you can concentrate on directing." },
+      { "titulo": "I see it through", "texto": "I stay with the colour so the result is the one we dreamed of." }
+    ],
+    "preguntas": [
+      { "pregunta": "How do you know what light a story needs?", "respuesta": "By reading the script many times and talking a lot with the director. Technique comes after; first there has to be an idea of what we want to say with each shot." },
+      { "pregunta": "What equipment do you work with?", "respuesta": "I have my own camera and lighting kit. But the story decides the equipment: if a project needs something I don't have, it's rented and included in the budget." },
+      { "pregunta": "Can you make cinema on a small budget?", "respuesta": "It's what I've been proving for years with my recreations: a heater grille and baking paper can be Vito Corleone's window. Ingenuity shows on screen too." },
+      { "pregunta": "Do you also do the colour grade?", "respuesta": "I can do it myself or work alongside whoever does, so the final image is the one we designed on set." },
+      { "pregunta": "Where do you work?", "respuesta": "I work from Alicante across the whole Valencian Community, and wherever the story takes me." }
+    ],
+    "llamada": "Got a story that needs light?",
+    "seo_titulo": "Cinematographer in Alicante · Josep Mira Lozano",
+    "seo_descripcion": "Cinematography for short films, music videos and commercials. Light, framing and colour in the service of the story."
+  },
+  {
+    "slug": "filmmaker",
+    "nombre": "Filmmaker",
+    "frase": "I join your story, or help you find it.",
+    "resumen": "I join your crew or take the project from start to finish: idea, shoot and edit, always with a cinematic eye.",
+    "mirada": [
+      "As a filmmaker I can go with you the whole way: the idea, the shoot and the edit. I like it because the concept keeps growing from beginning to end without getting lost along the way. And if you already have an idea in hand, I join in with the same enthusiasm: cinema is made by many people, and every point of view adds something.",
+      "A corporate film, a music video, an orchestra at a village festival, a cycling race or a wedding: in every one I look for the story inside. I come from music, so I shoot with the edit already in mind. And when it's time to capture real moments, I try to make people forget the camera, because what's authentic is what moves you later."
+    ],
+    "titulo_mirada": "With your crew, or from start to finish",
+    "aporto": [
+      "I fit into your crew and your way of working from the first day of the shoot",
+      "The idea and the script, if they don't exist yet",
+      "A discreet shoot when it's needed and an ambitious one when it can be",
+      "Editing, colour and sound with the same care, or the footage organised for your editor",
+      "Social media versions cut from the same footage"
+    ],
+    "para_quien": ["Production companies", "Companies and brands", "Private clients", "Fellow filmmakers", "Artists", "Events"],
+    "con_quien": "Mostly with production companies and fellow filmmakers who need someone they can trust on their shoot. Also with companies and brands, artists and bands, organisers of events and competitions, and private clients: couples who want a film of their wedding, or anyone with something to celebrate or tell.",
+    "pasos": [
+      { "titulo": "I listen", "texto": "What you want to tell, to whom and where it will be seen." },
+      { "titulo": "I propose", "texto": "If the project already has a direction, I adapt to it; if not, I suggest an idea and how to shoot it." },
+      { "titulo": "I shoot", "texto": "With my eye already on the edit." },
+      { "titulo": "I deliver", "texto": "I edit and refine with you until it moves you, or I hand you the footage ready for your own edit." }
+    ],
+    "preguntas": [
+      { "pregunta": "Do you join other people's projects?", "respuesta": "Yes, and it's a big part of my work. Production companies and fellow filmmakers call me as a filmmaker or as a camera operator, and I adapt to the direction, the crew and the pace of the shoot." },
+      { "pregunta": "Do I need to have the idea clear?", "respuesta": "No. Often the best idea comes out of the first conversation. You tell me what you want to provoke and I'll suggest how to tell it." },
+      { "pregunta": "What kind of projects do you do?", "respuesta": "Corporate films and commercials, music videos, concerts, events, sport, weddings, social media content and commissions from private clients. If it can be told with a camera, let's talk." },
+      { "pregunta": "What makes your wedding films different?", "respuesta": "I approach them as a documentary-style trailer of about 20 minutes, with the music chosen down to the millimetre. A film you'll want to watch again, not a summary of the day." },
+      { "pregunta": "And concerts and events?", "respuesta": "Before touching the image, I build the music. That way the edit breathes with the live show and you feel like you're in the front row." },
+      { "pregunta": "Where do you work?", "respuesta": "I work from Alicante across the whole Valencian Community, and wherever the story takes me." }
+    ],
+    "llamada": "Got something to tell, or a shoot under way?",
+    "seo_titulo": "Filmmaker in Alicante · Josep Mira Lozano",
+    "seo_descripcion": "Corporate films, commercials, music videos, concerts, events, sport and weddings. I join your crew or take the project from idea to edit."
+  },
+  {
+    "slug": "edicion",
+    "nombre": "Editing",
+    "frase": "Rhythm is what keeps you from looking away.",
+    "resumen": "I cut with rhythm built in, like a score: so the image breathes with the music.",
+    "mirada": [
+      "The edit is where the story is written for the last time. You can have the best shots in the world and not move anyone, or just a few images that grip you. The difference is rhythm.",
+      "I've played percussion since I was 3, and it shows when I edit. I don't string pretty shots together: I build a score. On Kiboko I had to weave hours of real interviews with fictional scenes without the seams showing. In concert aftermovies, what I'm after is for the image to dance to the beat of the live show."
+    ],
+    "titulo_mirada": "I cut with rhythm built in",
+    "aporto": [
+      "A read of the footage to find the story inside it",
+      "An edit whose structure and rhythm are designed for where it will be seen",
+      "Colour, so the image has an identity",
+      "Sound and music, which are half of what we feel",
+      "Social media versions when needed"
+    ],
+    "para_quien": ["Documentaries", "Aftermovies", "Social media"],
+    "con_quien": "Production companies and directors with a documentary, short film or music video already shot, artists and events that want an aftermovie, and creators and brands that need content with soul.",
+    "pasos": [
+      { "titulo": "I listen", "texto": "You send me the footage and tell me what you want to provoke." },
+      { "titulo": "I find the story", "texto": "I go through everything and show you a first structure." },
+      { "titulo": "We refine", "texto": "Rhythm, music and colour, with your notes." },
+      { "titulo": "I deliver", "texto": "In whatever formats you need." }
+    ],
+    "preguntas": [
+      { "pregunta": "What makes an edit work?", "respuesta": "That you don't notice it. That the viewer feels what they should feel without realising why. That comes from rhythm, and rhythm can be trained." },
+      { "pregunta": "Can I hire you for just the colour or just the sound?", "respuesta": "Yes, I can take on just one part of the post-production." },
+      { "pregunta": "Do you edit social media content regularly?", "respuesta": "Yes. I've edited for creators, YouTubers, Disney and the Consell Valencià de la Joventut." },
+      { "pregunta": "How do I send you the footage?", "respuesta": "Through a download link, or on a drive if there's a lot of it." }
+    ],
+    "llamada": "Got footage waiting for its story?",
+    "seo_titulo": "Video editor in Alicante · Josep Mira Lozano",
+    "seo_descripcion": "Editing, colour and sound for documentaries, music videos, commercials, events and social media. Rhythm as a way of telling stories."
+  }
+]

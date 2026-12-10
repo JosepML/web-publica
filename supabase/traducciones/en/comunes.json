@@ -1,0 +1,36 @@
+{
+  "tipos_proyecto": [
+    { "slug": "cortometraje", "nombre": "Short film" },
+    { "slug": "videoclip", "nombre": "Music video" },
+    { "slug": "publicidad", "nombre": "Advertising" },
+    { "slug": "documental", "nombre": "Documentary" },
+    { "slug": "eventos", "nombre": "Events" },
+    { "slug": "redes-sociales", "nombre": "Social media" },
+    { "slug": "recreacion", "nombre": "Recreation" },
+    { "slug": "conciertos", "nombre": "Aftermovies and concerts" },
+    { "slug": "bodas", "nombre": "Weddings" },
+    { "slug": "corporativo", "nombre": "Corporate" },
+    { "slug": "visuales-e-ia", "nombre": "Visuals and AI" }
+  ],
+  "categorias_articulo": [
+    { "slug": "oficio", "nombre": "Craft" },
+    { "slug": "direccion-de-fotografia", "nombre": "Cinematography" },
+    { "slug": "equipo", "nombre": "Gear" },
+    { "slug": "detras-de-camaras", "nombre": "Behind the scenes" }
+  ],
+  "canales": [
+    { "clave": "Del Fan, Para el Fan", "nombre": "Del Fan, Para el Fan", "texto": "Where I started sharing my passion for cinema, long before I made a living shooting.", "cifra": "13,000 subscribers" },
+    { "clave": "Josep Mira", "nombre": "Josep Mira", "texto": "I recreate iconic film shots on a small budget and show how they were made." }
+  ],
+  "opiniones": [
+    { "clave": "Cantante", "texto": "WOOOOW, absolutely brilliant.", "contexto": "Aftermovie" },
+    { "clave": "Artista", "texto": "It's so good, Josep. Really cool, really, really cool.", "contexto": "Aftermovie" },
+    { "clave": "Novios", "texto": "Honestly, it's incredible, we loved it. It turned out truly beautiful, it's spectacular.", "contexto": "Wedding film" },
+    { "clave": "Organizador", "texto": "Wow, I got emotional. I love it. It's simply... PERFECT. Thank you so much.", "contexto": "Event" },
+    { "clave": "Organización", "texto": "I've seen the highlights video and it's great. The transitions look fantastic.", "contexto": "Event highlights video" },
+    { "clave": "Cliente", "texto": "Josep! You're an absolute machine, mate! It blew us all away.", "contexto": "Event video" }
+  ],
+  "ajustes": {
+    "sitio_en": { "lema": "Cinematography, filmmaking and editing", "ubicacion": "Alicante, Valencian Community, Spain" }
+  }
+}

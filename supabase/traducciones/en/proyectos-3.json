@@ -1,0 +1,109 @@
+{
+  "el-xato-evento-boda": {
+    "titulo": "El Xato",
+    "papel": "Filming and editing",
+    "tarjeta": "A Michelin-starred restaurant catering a wedding, told step by step in about two minutes.",
+    "historia": "For El Xato, together with JUNO Media, I filmed and edited an event-style promotional video. The restaurant, which holds a Michelin star, was catering a wedding. The video shows how it prepares its service.",
+    "como_lo_hicimos": "- **Step by step.** It follows the real stages: preparation, ceremony, cocktail and meal.\n- **Dynamic.** A brisk rhythm so all the work is visible without it dragging.",
+    "el_reto": "A shoot lasting the whole morning, from preparation to serving the meal, without missing a single step.",
+    "frase": "From the kitchen to the table, *without missing a step*.",
+    "videos_titulos": ["Highlights video"]
+  },
+  "albir-confort-reels": {
+    "titulo": "Albir Confort, social media",
+    "papel": "Editing",
+    "tarjeta": "Seven reels for Albir Confort's social channels: James, their agent, explains in English how to buy a home in the area.",
+    "historia": "For Albir Confort, with JUNO Media, I edited a series of vertical reels in which James, the agency's agent, talks to camera in English. It starts with his introduction and goes on to advice for anyone who wants to buy in Spain. The topics range from paperwork and taxes to what the area has to offer: Altea, the Albir lighthouse, the walks and the cultural events.",
+    "como_lo_hicimos": "- **Cutaways.** While James talks, shots of keys, paperwork, homes and village streets come in to illustrate what he says.\n- **English subtitles.** Every reel has its own subtitles, designed to be watched without sound.\n- **Vertical format.** All seven are cut in 9:16 for Instagram and other social networks.",
+    "videos_titulos": ["Reel 1 · James's introduction", "Reel 2", "Reel 3", "Reel 4", "Reel 5", "Reel 6", "Reel 7"]
+  },
+  "englobe-evento-redes": {
+    "titulo": "Englobe",
+    "papel": "Video and photo editing",
+    "tarjeta": "The video and photos from the Englobe event, edited for social media.",
+    "historia": "For JUNO Media I edited a video and the photos of an Englobe event, made for social media.",
+    "como_lo_hicimos": "- **A single video.** One piece that sums up the event and makes sense without context.",
+    "frase": "One event, *one video* and the photos that remember it.",
+    "videos_titulos": ["Englobe"]
+  },
+  "ep-color-adrian-munoz": {
+    "titulo": "EP Color, Adrián Muñoz",
+    "papel": "Cinematography, filming and editing",
+    "tarjeta": "The trailer for the EP Color, designed as the exact mirror of the Oscuridad one.",
+    "historia": "Trailer for Adrián Muñoz's new EP, Color, for JUNO Media. I handled the cinematography, the filming and the editing. Noelia Fluxà worked on pre-production, and Lara Ruiz Martín joined me on set as gaffer.",
+    "como_lo_hicimos": "- **The opposite of Oscuridad.** There, the singer sank into a black liquid, in black and white. Here, the exact opposite.\n- **White, yoghurt-like liquid.** We looked for a thick mixture so it would behave like the black liquid in the first trailer.\n- **Plastic everywhere.** We covered the set so nothing got stained, with plenty of liquid falling.\n- **Mirror shots.** Most of the shots where the liquid falls are parallel to those in the Oscuridad trailer, so the two pieces speak to each other.",
+    "el_reto": "The artist got covered in every take. There was little time, half a day, to get the best takes, and the mirror shots as well.",
+    "frase": "Goodbye to darkness, *colour is here.*",
+    "videos_titulos": ["Trailer"]
+  },
+  "evento-grupo-lon-el-langui": {
+    "titulo": "El Langui with Grupo LON",
+    "papel": "Filming and editing",
+    "tarjeta": "El Langui's talk for Grupo LON, on the courage and worth of people with disabilities.",
+    "historia": "For JUNO Media I filmed and edited the video of El Langui's talk with Grupo LON. An inclusive event, focused on people with disabilities. The video is made for social media.",
+    "como_lo_hicimos": "- **Good vibes as the thread.** The whole video aims to convey the atmosphere of the event.\n- **The worth of people.** The day's message, the courage of people with disabilities, guides what I show.\n- **Made for social media.** Social media format and rhythm.",
+    "el_reto": "Showing an event about the worth of people with disabilities with respect.",
+    "frase": "Courage is also *contagious* when there are good vibes.",
+    "videos_titulos": ["El Langui with Grupo LON"]
+  },
+  "flama-aftermovie": {
+    "titulo": "Flama aftermovie",
+    "papel": "Filming and editing",
+    "tarjeta": "The official aftermovie of Flama's tour: one night filmed with a wide-angle lens so the whole stage was visible.",
+    "historia": "It was the season's official video, the one that sums up the tour. I filmed and edited it on my own, in a single night. I wanted all the energy of the orchestra and the audience to show.",
+    "como_lo_hicimos": "- **A wide angle to see more.** Besides my usual zoom I carried a 16-35. With it, more stage and more audience fit into each shot.\n- **A social media eye.** Wide shots are what get seen most on social media now. I wanted the tour to look that way too.\n- **Being right on the stage.** Fire, sparks and lights that never stop changing. Every minute I was looking for a different framing.\n- **The songs first.** Before cutting, I chose the tracks that defined the night and built the video on them.",
+    "el_reto": "Telling a whole tour with the footage of a single night. Every shot had to show something new about the show.",
+    "frase": "A whole tour fits into *a single night*.",
+    "videos_titulos": ["Aftermovie"]
+  },
+  "sin-tiempo-peiko": {
+    "titulo": "Sin Tiempo, Peiko",
+    "papel": "Direction and cinematography",
+    "tarjeta": "A song about the passing of time and the distance between success and failure, told as a drama.",
+    "historia": "Peiko sings and, at the same time, lives through his character's downfall. I turned the song into a shooting plan: every camera move and every lens follows that arc.",
+    "como_lo_hicimos": "- **Two opposite houses.** One modern and luxurious, the other rotten: two atmospheres for the character's breakdown.\n- **An ending in a cell.** The light turns cold and Peiko ends up singing gripping the bars.",
+    "el_reto": "Making the downfall visible in the image and not only in the lyrics.",
+    "frase": "From luxury to *the bars*, in time with a song.",
+    "titulos_seccion": {"el_reto": "The challenge", "historia": "The project", "el_resultado": "Result", "como_lo_hicimos": "Key decisions"}
+  },
+  "flama-benissa-video-oficial": {
+    "titulo": "Flama, Benissa",
+    "papel": "Filming and editing",
+    "tarjeta": "The video of Flama's concert in Benissa, made to put the orchestra on the map on social media.",
+    "historia": "A video to promote the orchestra on social media. I filmed and edited it on my own. It had to show the spectacle with its flames, its sparks and its lights, and the energy of the orchestra.",
+    "como_lo_hicimos": "- **Filming with the edit in mind.** Before starting, I was clear on the songs I wanted in the video. On those, I look for the singer singing.\n- **Effects when something else is playing.** During songs that matter less to the video, I take the chance to capture fire, lights and audience.\n- **A variety of framings.** A stage like this calls for constantly changing shots: wide, tight and details.\n- **Social media rhythm.** A direct video, with the strongest material from the first second.",
+    "el_reto": "A stage with effects and lights that change all the time. You have to stay alert every minute so nothing gets away.",
+    "frase": "A live show with fire and sparks, edited *to hold your attention*.",
+    "videos_titulos": ["Official video"]
+  },
+  "flama-contenido-cinematografico-ia": {
+    "titulo": "Flama, AI video",
+    "papel": "Concept, AI generation and editing",
+    "tarjeta": "The opening video for Flama's concerts, created with artificial intelligence and projected as a bridge between sections of the show.",
+    "historia": "Flama wanted to tell its own story on the screens. First I worked on a script with the client. With it in hand I made them a proposal and, once they accepted, moved on to execution. It's projected at every concert to move from one part of the show to the next. It lasts around a minute.",
+    "como_lo_hicimos": "- **First, what the client needs.** The most important thing was to work out with Flama what they wanted to tell, and deliver it.\n- **Images before video.** I create the frames with Nano Banana Pro and animate them with Veo 3.\n- **Edited to music.** I cut the clips over music from Artlist.",
+    "el_reto": "Consistency between shots. The models of the time still didn't keep characters and spaces steady from one shot to the next, and it had to work anyway.",
+    "frase": "A story that *is projected* between songs.",
+    "videos_titulos": ["Foc i Flama"]
+  },
+  "flama-la-nucia-video-oficial": {
+    "titulo": "Flama, La Nucía",
+    "papel": "Filming and editing",
+    "tarjeta": "The video of Flama's concert in La Nucía, edited around the songs that carry the most weight.",
+    "historia": "Another video to put the orchestra on the map on social media. I filmed and edited it on my own. It's a different night from Benissa, with its own rhythm.",
+    "como_lo_hicimos": "- **Finding the songs first.** In the edit I start with the tracks that interest me and build a basic structure around them.\n- **Rhythm and variety.** I make sure the video changes pace and that each song brings something different.\n- **What the orchestra wants to convey.** The edit adapts to their style and the image they want to give.\n- **Extra material afterwards.** On that base I add audience, lights and effects to push the energy of the concert to its peak.",
+    "el_reto": "Making the video carry the energy of a live show and not be just a sum of pretty shots.",
+    "frase": "Editing a concert means *listening* before cutting.",
+    "videos_titulos": ["Official video"]
+  },
+  "forecourttech-2025": {
+    "titulo": "Forecourttech 2025",
+    "papel": "Filming and editing",
+    "tarjeta": "The highlights video of ForecourtTech 2025: three days of conference, told in two and a half minutes.",
+    "historia": "For JUNO Media I filmed and edited the highlights video of the annual conference on technology for service stations. Over three days I filmed talks, meetings and networking dinners. I've been coming back to this event since 2024.",
+    "como_lo_hicimos": "- **One camera and a gimbal.** With a single camera on a gimbal I move with people without disturbing them or interrupting what's happening.\n- **The energy of the event.** The video had to convey the positivity in the air.\n- **Interviews.** Attendees talk about the topics that were covered.\n- **Networking as the protagonist.** You see how participants make the most of the time between talks.",
+    "el_reto": "Summing up three days of talks, meetings and dinners in a little over two minutes, in English, without losing rhythm.",
+    "frase": "A conference is summed up in *what it left* with people.",
+    "videos_titulos": ["Highlights video"]
+  }
+}

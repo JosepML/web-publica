@@ -1,0 +1,297 @@
+[
+ {
+  "slug": "ia-artesano-audiovisual",
+  "titulo": "The craftsman and artificial intelligence in film",
+  "extracto": "What AI changes in audiovisual production, and why craftsmanship still matters.",
+  "contenido": {
+   "type": "doc",
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "text": "The audiovisual world has always been, until now, a craft. But where does our mark go when an AI can imitate in seconds a style that took us years to build?",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "text": "That's the big question. In our trade, hand, taste and experience gradually polish a voice of our own. And even if an artificial intelligence can replicate an aesthetic, it will hardly have that “soul”, that richness of nuance that comes from human experience.",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "text": "This week I've been turning it over a lot, and I think it's worth stopping to think about.",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "text": "Many colleagues, and even I myself, feel a certain rejection when we see works generated 100% by AI. They often feel empty and, in some way, invasive. But I think that rejection comes from looking at it from the wrong angle, and from setting aside its real potential.",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "text": "The key is not to see AI as the “creator”. We should see it as the best assistant possible.",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "alt": "Miniature model of Cloud City for the recreation of The Empire Strikes Back",
+      "pie": "A model, silhouettes and lightsabres added frame by frame: my recreation of The Empire Strikes Back.",
+      "medio": "253fa55d-4c78-492a-8083-37181be1211f"
+     }
+    },
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "text": "It's an extremely powerful tool for carrying out ideas that used to be impossible without outrageous budgets. And the key is to build it into the workflow to empower ourselves, not to replace us.",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "text": "We're seeing giant steps in the right direction. I really like Runway's approach: tools that aim to give us full control over what we do, instead of leaving everything to chance. For me, its potential lies in being able to modify the very footage we've shot: adding a crowd to a stadium, adding very expensive visual effects or adjusting the lighting if it didn't turn out as we expected on set. The same goes for what we saw last week at Adobe Max: generative AI integrated directly into our timelines.",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "text": "In conclusion, I believe technology changes and advances, but it's up to us to build the path, using it responsibly and intelligently. Artificial intelligence isn't going to replace the craftsman, but the craftsman who knows how to use these new tools will have a much more powerful workshop to bring their vision to life.",
+       "type": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "el-arte-de-contar-historias-con-luz",
+  "titulo": "Cinematography: the art of telling stories with light",
+  "extracto": "Light is the cinematographer's brush. How a lighting scheme changes what we feel.",
+  "contenido": {
+   "type": "doc",
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "text": "When I start a project, the first thing I ask myself isn't which camera I'll use. I ask myself what I want the viewer to feel. Light is the most direct way I have of deciding it: a small change in its direction or quality can turn a welcoming space into a threatening one, or make a character someone to trust or to distrust.",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "text": "I'm obsessed with natural light. I notice how it falls at different times of day, the softness of the golden hour, the way it slips through a blind. But you can't always depend on it, and that's where the craft begins: recreating it, or inventing another, with diffusers, reflectors and very careful positioning.",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "attrs": {
+      "level": 2
+     },
+     "content": [
+      {
+       "text": "When the light comes from the mind",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "text": "In ",
+       "type": "text"
+      },
+      {
+       "text": "El Cirujano",
+       "type": "text",
+       "marks": [
+        {
+         "type": "italic"
+        }
+       ]
+      },
+      {
+       "text": " I wanted the light to have no logical source. In the killer's scenes there are no lamps or windows to justify it: the light comes out of his head, which is why it's a searing red. Everything else, the investigation, is cold and analytical. That clash is the story.",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "alt": "Scene from El Cirujano with the killer's red light",
+      "pie": "El Cirujano. Award for best cinematography at the On Duty International Film Festival.",
+      "medio": "366a406e-43a8-4fda-b4d9-aef5ac456792"
+     }
+    },
+    {
+     "type": "heading",
+     "attrs": {
+      "level": 2
+     },
+     "content": [
+      {
+       "text": "When colour tells time",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "text": "In the EP ",
+       "type": "text"
+      },
+      {
+       "text": "Oscuridad",
+       "type": "text",
+       "marks": [
+        {
+         "type": "italic"
+        }
+       ]
+      },
+      {
+       "text": " I used colour as a clock. We began the first song in full colour and, track by track, desaturated the image until we ended in black and white. Nobody says the relationship is breaking down; you see it.",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "alt": "Still from Adrián Muñoz's EP Oscuridad",
+      "pie": "EP Oscuridad, Adrián Muñoz.",
+      "medio": "3a00f6c7-9552-4bdf-baf1-2bd5218ed87d"
+     }
+    },
+    {
+     "type": "heading",
+     "attrs": {
+      "level": 2
+     },
+     "content": [
+      {
+       "text": "When light protects",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "text": "In ",
+       "type": "text"
+      },
+      {
+       "text": "No se está tan mal",
+       "type": "text",
+       "marks": [
+        {
+         "type": "italic"
+        }
+       ]
+      },
+      {
+       "text": " the light had to be a refuge. Instead of lighting flat, I sculpted the space with glints, backlights and reflections in glass and water, so the artist would be inside a bubble where they could show themselves without fear.",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "alt": "Still from No se está tan mal, by Lovva, with reflections and backlights",
+      "pie": "No se está tan mal, Lovva.",
+      "medio": "86473d55-c7b3-4d5e-88be-7182dd851547"
+     }
+    },
+    {
+     "type": "heading",
+     "attrs": {
+      "level": 2
+     },
+     "content": [
+      {
+       "text": "When you have nothing",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "text": "In my recreations I learned what I love most about the craft. For Vito Corleone's window I used the grille of a butane heater, black tape and baking paper. With that and well-placed light, a basement becomes an office from ",
+       "type": "text"
+      },
+      {
+       "text": "The Godfather",
+       "type": "text",
+       "marks": [
+        {
+         "type": "italic"
+        }
+       ]
+      },
+      {
+       "text": ". Light doesn't need a budget; it needs intent.",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "alt": "Recreation of Vito Corleone's office from The Godfather",
+      "pie": "Recreation of The Godfather, shot in a basement.",
+      "medio": "8d56b170-231c-46e6-8a66-3d86c9ff9239"
+     }
+    },
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "text": "Every project is a different canvas, and light is always my main tool for telling the story.",
+       "type": "text"
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

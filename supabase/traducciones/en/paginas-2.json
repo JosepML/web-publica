@@ -1,0 +1,505 @@
+[
+ {
+  "slug": "filmmaker-bodas",
+  "titulo": "Weddings",
+  "seo_titulo": "Wedding films · Josep Mira Lozano",
+  "seo_descripcion": "Weddings told as a documentary-style trailer of about 20 minutes, with music chosen together with the couple.",
+  "bloques": [
+   {
+    "orden": 0,
+    "tipo": "texto",
+    "datos": {
+     "texto": "I approach every wedding as a carefully crafted cinematic piece of about 20 minutes, with the music chosen together with the couple. A film you'll always want to watch again.\n\nThe day is yours: I move discreetly so you forget the camera and the moments just happen.",
+     "titulo": "A film, not a *summary*",
+     "antetitulo": "Weddings"
+    }
+   },
+   {
+    "orden": 1,
+    "tipo": "proceso",
+    "datos": {
+     "pasos": [
+      {
+       "titulo": "We get to know each other",
+       "texto": "You tell me who you are and what can't be missing."
+      },
+      {
+       "titulo": "The wedding",
+       "texto": "No forced poses and no interruptions: what's genuine is what moves you later."
+      },
+      {
+       "titulo": "Soundtrack",
+       "texto": "We choose it together, and I cut every moment to it so each one is unique."
+      },
+      {
+       "titulo": "The film",
+       "texto": "A sharp, carefully made edit, built to move you every time you watch it."
+      }
+     ],
+     "titulo": "Your day, your *film*",
+     "antetitulo": "How I work"
+    }
+   },
+   {
+    "orden": 2,
+    "tipo": "trabajos",
+    "datos": {
+     "texto": "For privacy, I only show stills here.",
+     "titulo": "Some *weddings*",
+     "antetitulo": "Projects"
+    }
+   },
+   {
+    "orden": 3,
+    "tipo": "llamada",
+    "datos": {
+     "nota": "I reply personally, usually within 24 hours.",
+     "texto": "Tell me. I'd love to hear it and think about how to bring it to the screen.",
+     "titulo": "Got a story to tell?",
+     "opciones": [
+      "Music video",
+      "Short film",
+      "Commercial",
+      "Event",
+      "Wedding",
+      "Social media"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "filmmaker-conciertos-y-aftermovies",
+  "titulo": "Concerts and aftermovies",
+  "seo_titulo": "Concerts and aftermovies · Josep Mira Lozano",
+  "seo_descripcion": "Aftermovies and concert videos edited like a musician: music first, then image, so you feel like you're in the front row.",
+  "bloques": [
+   {
+    "orden": 0,
+    "tipo": "texto",
+    "datos": {
+     "texto": "An aftermovie has to make you feel like you were in the front row even if you weren't there. That's why, before touching the image, I build the music: a mix of the strongest songs that acts as the skeleton of the video.\n\nI've filmed for Tamilah y Fluxà, Mapache Events, Orquesta Azara and Miami Show.",
+     "titulo": "The live show, in a few *minutes*",
+     "antetitulo": "Concerts and aftermovies"
+    }
+   },
+   {
+    "orden": 1,
+    "tipo": "proceso",
+    "datos": {
+     "pasos": [
+      {
+       "titulo": "I talk to the artists",
+       "texto": "I know which moments are coming and where to stand so I don't miss them."
+      },
+      {
+       "titulo": "I capture what matters most",
+       "texto": "A variety of shots, effects and playback of the key songs, always thinking about the edit."
+      },
+      {
+       "titulo": "I build the structure",
+       "texto": "The most striking moment at the start and the most spectacular at the close, with the atmosphere of the crowd."
+      },
+      {
+       "titulo": "We create the film",
+       "texto": "The atmosphere builds, the rhythms flow and in a short time we relive the concert."
+      }
+     ],
+     "titulo": "How I build an *aftermovie*",
+     "antetitulo": "How I work"
+    }
+   },
+   {
+    "orden": 2,
+    "tipo": "trabajos",
+    "datos": {
+     "titulo": "Concerts and *aftermovies*",
+     "antetitulo": "Projects"
+    }
+   },
+   {
+    "orden": 3,
+    "tipo": "llamada",
+    "datos": {
+     "nota": "I reply personally, usually within 24 hours.",
+     "texto": "Tell me. I'd love to hear it and think about how to bring it to the screen.",
+     "titulo": "Got a story to tell?",
+     "opciones": [
+      "Music video",
+      "Short film",
+      "Commercial",
+      "Event",
+      "Wedding",
+      "Social media"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "filmmaker-contenido-para-redes",
+  "titulo": "Social media content",
+  "seo_titulo": "Social media content · Josep Mira Lozano",
+  "seo_descripcion": "Vertical video for brands, organisations and creators, with a hook in the first seconds and the tone of each profile.",
+  "bloques": [
+   {
+    "orden": 0,
+    "tipo": "texto",
+    "datos": {
+     "texto": "I've been creating content for more than nine years and I know what makes someone stop on your video. Every profile needs to sound different: a creator, an entertainment brand or a public body.\n\nI've made vertical pieces for Disney, the Consell Valencià de la Joventut and YouTube creators.",
+     "titulo": "Make them stop *scrolling*",
+     "antetitulo": "Social media content"
+    }
+   },
+   {
+    "orden": 1,
+    "tipo": "proceso",
+    "datos": {
+     "pasos": [
+      {
+       "titulo": "Hook",
+       "texto": "The strongest moment, in the first three seconds."
+      },
+      {
+       "titulo": "No dead time",
+       "texto": "Cuts to the music, zooms and sound design."
+      },
+      {
+       "titulo": "Each client, their own tone",
+       "texto": "Light, colour, subtitles and rhythm all change."
+      },
+      {
+       "titulo": "From the same shoot",
+       "texto": "If we film something longer, I pull the vertical versions from the same footage."
+      }
+     ],
+     "titulo": "Made for the *phone*",
+     "antetitulo": "How I work"
+    }
+   },
+   {
+    "orden": 2,
+    "tipo": "trabajos",
+    "datos": {
+     "titulo": "Social media *content*",
+     "antetitulo": "Projects"
+    }
+   },
+   {
+    "orden": 3,
+    "tipo": "llamada",
+    "datos": {
+     "nota": "I reply personally, usually within 24 hours.",
+     "texto": "Tell me. I'd love to hear it and think about how to bring it to the screen.",
+     "titulo": "Got a story to tell?",
+     "opciones": [
+      "Music video",
+      "Short film",
+      "Commercial",
+      "Event",
+      "Wedding",
+      "Social media"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "filmmaker-eventos-deportivos",
+  "titulo": "Sports events",
+  "seo_titulo": "Sports events · Josep Mira Lozano",
+  "seo_descripcion": "Competition video shot at trackside: pieces for social media and television, with the speed and effort of the race.",
+  "bloques": [
+   {
+    "orden": 0,
+    "tipo": "texto",
+    "datos": {
+     "texto": "In sport there's no second take, so almost everything depends on where I position myself. I look for the most spectacular points on the course and follow the action up close so you can feel the speed.\n\nI've filmed elite cycling for Ocisport, such as the Shimano Super Cup Massi in La Nucía.",
+     "titulo": "The race doesn't *repeat*",
+     "antetitulo": "Sports events"
+    }
+   },
+   {
+    "orden": 1,
+    "tipo": "proceso",
+    "datos": {
+     "pasos": [
+      {
+       "titulo": "I study the course",
+       "texto": "I choose the points where the race looks most spectacular."
+      },
+      {
+       "titulo": "Fast, tight camera",
+       "texto": "Precise tracking so you can feel the speed."
+      },
+      {
+       "titulo": "Enhanced sound",
+       "texto": "Wheels, effort and crowd over a strong musical base."
+      },
+      {
+       "titulo": "A pack for every channel",
+       "texto": "Reels for social media and longer pieces at broadcast quality."
+      }
+     ],
+     "titulo": "At *trackside*",
+     "antetitulo": "How I work"
+    }
+   },
+   {
+    "orden": 2,
+    "tipo": "trabajos",
+    "datos": {
+     "titulo": "*Sports* events",
+     "antetitulo": "Projects"
+    }
+   },
+   {
+    "orden": 3,
+    "tipo": "llamada",
+    "datos": {
+     "nota": "I reply personally, usually within 24 hours.",
+     "texto": "Tell me. I'd love to hear it and think about how to bring it to the screen.",
+     "titulo": "Got a story to tell?",
+     "opciones": [
+      "Music video",
+      "Short film",
+      "Commercial",
+      "Event",
+      "Wedding",
+      "Social media"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "filmmaker-spots-y-corporativo",
+  "titulo": "Commercials and corporate film",
+  "seo_titulo": "Commercials and corporate film · Josep Mira Lozano",
+  "seo_descripcion": "Commercials and company films that tell a story. I take the project from idea to edit or join your production company's crew.",
+  "bloques": [
+   {
+    "orden": 0,
+    "tipo": "texto",
+    "datos": {
+     "texto": "A commercial or a company film works when it tells a story, not when it shows a catalogue. I look for what's really behind the brand and turn it into something people want to watch to the end.\n\nI can take on the whole project, from idea to edit, or join your production company's crew.",
+     "titulo": "Telling something with *soul*",
+     "antetitulo": "Commercials and corporate film"
+    }
+   },
+   {
+    "orden": 1,
+    "tipo": "proceso",
+    "datos": {
+     "pasos": [
+      {
+       "titulo": "I listen",
+       "texto": "What you want to tell, to whom and where it will be seen."
+      },
+      {
+       "titulo": "I propose",
+       "texto": "An idea and how to shoot it. If there's already a script, I adapt to it."
+      },
+      {
+       "titulo": "I shoot",
+       "texto": "Casting, locations and shoot, with my eye already on the edit."
+      },
+      {
+       "titulo": "I deliver",
+       "texto": "Editing, colour and sound, plus social media versions cut from the same footage."
+      }
+     ],
+     "titulo": "From idea to *screen*",
+     "antetitulo": "How I work"
+    }
+   },
+   {
+    "orden": 2,
+    "tipo": "trabajos",
+    "datos": {
+     "titulo": "*Commercials and corporate films*",
+     "antetitulo": "Projects"
+    }
+   },
+   {
+    "orden": 3,
+    "tipo": "llamada",
+    "datos": {
+     "nota": "I reply personally, usually within 24 hours.",
+     "texto": "Tell me. I'd love to hear it and think about how to bring it to the screen.",
+     "titulo": "Got a story to tell?",
+     "opciones": [
+      "Music video",
+      "Short film",
+      "Commercial",
+      "Event",
+      "Wedding",
+      "Social media"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "filmmaker-videoclips",
+  "titulo": "Music videos",
+  "seo_titulo": "Music videos · Josep Mira Lozano",
+  "seo_descripcion": "Music videos shot in the service of the song: from the artist's idea to the shooting plan and an edit that follows the track.",
+  "bloques": [
+   {
+    "orden": 0,
+    "tipo": "texto",
+    "datos": {
+     "texto": "I come from music, so for me a music video starts with the song: I listen until I know what each part asks for.\n\nSometimes the idea is the artist's and my job is to make it shootable; other times we write it together from scratch. Either way, every shot serves the track.",
+     "titulo": "The song *rules*",
+     "antetitulo": "Music videos"
+    }
+   },
+   {
+    "orden": 1,
+    "tipo": "proceso",
+    "datos": {
+     "pasos": [
+      {
+       "titulo": "I listen to the track",
+       "texto": "I look for the story it tells and the changes where the image has to turn."
+      },
+      {
+       "titulo": "Shooting plan",
+       "texto": "I turn the song into a plan: which shot goes with each part, with which lens and what movement."
+      },
+      {
+       "titulo": "I shoot",
+       "texto": "With playback so lips and instruments line up, and lighting designed for each mood."
+      },
+      {
+       "titulo": "I cut to the song",
+       "texto": "The cuts follow the changes in the track, not a fixed rhythm."
+      }
+     ],
+     "titulo": "From the song to the *shoot*",
+     "antetitulo": "How I work"
+    }
+   },
+   {
+    "orden": 2,
+    "tipo": "trabajos",
+    "datos": {
+     "titulo": "Music videos I've *shot*",
+     "antetitulo": "Projects"
+    }
+   },
+   {
+    "orden": 3,
+    "tipo": "llamada",
+    "datos": {
+     "nota": "I reply personally, usually within 24 hours.",
+     "texto": "Tell me. I'd love to hear it and think about how to bring it to the screen.",
+     "titulo": "Got a story to tell?",
+     "opciones": [
+      "Music video",
+      "Short film",
+      "Commercial",
+      "Event",
+      "Wedding",
+      "Social media"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "juno-media",
+  "titulo": "JUNO Media",
+  "seo_titulo": "JUNO Media and Josep Mira Lozano · A partnership built on trust",
+  "seo_descripcion": "Josep Mira Lozano and JUNO Media, an audiovisual and film production company: a professional, artistic and personal collaboration, and what it brings to your project.",
+  "bloques": [
+   {
+    "orden": 0,
+    "tipo": "colaboracion",
+    "datos": {
+     "texto": "JUNO Media is an audiovisual and film production company I share a good part of my projects with. We work side by side, with the same standards and the same care on every job.",
+     "titulo": "A filmmaker and a production company, *in synergy*"
+    }
+   },
+   {
+    "orden": 1,
+    "tipo": "colaboracion",
+    "datos": {
+     "titulo": "What brings us *together*",
+     "facetas": [
+      {
+       "titulo": "Professional",
+       "texto": "Noelia Fluxà and I carry out the projects that come into JUNO Media. We know each other's method and timing, and it shows on every shoot and every delivery."
+      },
+      {
+       "titulo": "Artistic",
+       "texto": "We share a sense of light, framing and rhythm. Ideas get discussed and refined, and they go further than if we worked on them separately."
+      },
+      {
+       "titulo": "Personal",
+       "texto": "Behind it all there's trust and many hours of shooting together. JUNO Media cares about closeness with every client, and that same closeness is what there is between us."
+      }
+     ],
+     "antetitulo": "The relationship"
+    }
+   },
+   {
+    "orden": 2,
+    "tipo": "colaboracion",
+    "datos": {
+     "texto": "Some projects need more than a camera: more crew, more resources and a production that holds everything together from start to finish. In those cases, JUNO Media takes care of production and your project is in the hands of a team that has already shot together many times.",
+     "titulo": "When the project calls for *a production company*",
+     "opciones": [
+      {
+       "titulo": "If you choose it",
+       "texto": "From the very first conversation you can ask for your project to be made with JUNO Media."
+      },
+      {
+       "titulo": "If I suggest it",
+       "texto": "If I see that your project needs a production company's hands, I'll tell you before we start."
+      }
+     ],
+     "antetitulo": "For your project"
+    }
+   },
+   {
+    "orden": 3,
+    "tipo": "trabajos",
+    "datos": {
+     "titulo": "What we've made *together*",
+     "antetitulo": "Made with JUNO Media"
+    }
+   },
+   {
+    "orden": 4,
+    "tipo": "colaboracion",
+    "datos": {
+     "texto": "An audiovisual and film production company that tailors every project, with the highest standards of demand and quality. Advertising, music videos, concerts and content for brands, always in service of each client's essence.",
+     "enlace": {
+      "texto": "Visit junomedia.es"
+     },
+     "rotulo": "Brands and artists we've worked with together",
+     "antetitulo": "The production company"
+    }
+   },
+   {
+    "orden": 5,
+    "tipo": "llamada",
+    "datos": {
+     "nota": "I reply personally, usually within 24 hours.",
+     "texto": "Tell me what you have in mind. We'll work it out together and, if it calls for it, we'll do it with JUNO Media.",
+     "titulo": "Shall we talk about your *project*?",
+     "opciones": [
+      "Music video",
+      "Short film",
+      "Commercial",
+      "Event",
+      "Wedding",
+      "Social media"
+     ]
+    }
+   }
+  ]
+ }
+]
